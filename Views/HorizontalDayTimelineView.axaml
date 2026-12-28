@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BKMsystem.ViewModels"
+             x:Class="BKMsystem.Views.HorizontalDayTimelineView"
+             x:DataType="vm:DayColumnViewModel">
+
+    <Border x:Name="CardRoot"
+            Background="#16181C"
+            BorderBrush="{Binding HeaderAccent}"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="12">
+        <StackPanel Spacing="10">
+
+            <!-- Верхняя панель дня: дата, занятость, 2-я смена и управление масштабом -->
+            <Grid ColumnDefinitions="*, Auto">
+                <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding FullDateTitle}" FontSize="17" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Text="{Binding OccupancyText}" FontSize="12" Foreground="#B0BEC5" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <ProgressBar Minimum="0" Maximum="1" Value="{Binding Shift1Fraction}"
+                                 Height="5" MaxWidth="360" HorizontalAlignment="Left"
+                                 CornerRadius="2" Background="#2A2E35" Foreground="{Binding GaugeColor}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <Button Content="{Binding Shift2ButtonText}" Click="OnShift2ToggleClick"
+                            Background="#263238" Foreground="#FFD54F" FontSize="11.5" Padding="10,5"/>
+                    <Border Width="1" Background="#333" Margin="4,2"/>
+                    <Button Content="−" Click="OnZoomOutClick" Width="28" Padding="0,4" HorizontalContentAlignment="Center"
+                            ToolTip.Tip="Отдалить (Ctrl / Shift + колесо мыши вниз)"/>
+                    <TextBlock x:Name="ZoomLabel" Text="160 px/ч" FontSize="11.5" Foreground="#80DEEA"
+                               Width="64" TextAlignment="Center" VerticalAlignment="Center"/>
+                    <Button Content="+" Click="OnZoomInClick" Width="28" Padding="0,4" HorizontalContentAlignment="Center"
+                            ToolTip.Tip="Приблизить (Ctrl / Shift + колесо мыши вверх)"/>
+                    <Button Content="Вписать" Click="OnFitClick" FontSize="11.5" Padding="8,4"
+                            ToolTip.Tip="Уместить всю смену (08:00–22:00) по ширине экрана"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Подсказка управления -->
+            <TextBlock FontSize="11" Foreground="#78909C"
+                       Text="Колесо мыши: прокрутка по времени  ·  Ctrl / Shift + колесо: масштаб  ·  Тяните блок: порядок резки  ·  Тяните правый край: длительность  ·  ПКМ: меню"/>
+
+            <!-- Горизонтальная монтажная шкала времени (NLE-стиль) -->
+            <Border Background="#111316" BorderBrush="#2A2E35" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
+                <ScrollViewer x:Name="TimelineScroll"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Disabled"
+                              Height="240">
+                    <Canvas x:Name="RootCanvas" Height="218" Background="Transparent"/>
+                </ScrollViewer>
+            </Border>
+
+        </StackPanel>
+    </Border>
+</UserControl>

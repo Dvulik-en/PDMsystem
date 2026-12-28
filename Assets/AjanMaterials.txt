@@ -1,0 +1,411 @@
+﻿17 | MildSteel | TypeId=41 (30A) | ThickId=51 | T=0,5 | Kerf/Offset=1 | Speed=5400
+17 | MildSteel | TypeId=41 (30A) | ThickId=52 | T=0,8 | Kerf/Offset=1,3 | Speed=4250
+17 | MildSteel | TypeId=41 (30A) | ThickId=53 | T=1 | Kerf/Offset=1,4 | Speed=3650
+17 | MildSteel | TypeId=41 (30A) | ThickId=77 | T=1,2 | Kerf/Offset=1,4 | Speed=2900
+17 | MildSteel | TypeId=41 (30A) | ThickId=78 | T=1,5 | Kerf/Offset=1,6 | Speed=2200
+17 | MildSteel | TypeId=41 (30A) | ThickId=79 | T=2 | Kerf/Offset=1,7 | Speed=1500
+17 | MildSteel | TypeId=41 (30A) | ThickId=80 | T=2,5 | Kerf/Offset=1,7 | Speed=1350
+17 | MildSteel | TypeId=41 (30A) | ThickId=81 | T=3 | Kerf/Offset=1,8 | Speed=1300
+17 | MildSteel | TypeId=41 (30A) | ThickId=82 | T=4 | Kerf/Offset=1,9 | Speed=900
+17 | MildSteel | TypeId=41 (30A) | ThickId=83 | T=5 | Kerf/Offset=2,1 | Speed=750
+17 | MildSteel | TypeId=41 (30A) | ThickId=84 | T=6 | Kerf/Offset=2,3 | Speed=650
+17 | MildSteel | TypeId=42 (40A) | ThickId=54 | T=2 | Kerf/Offset=0,8 | Speed=4800
+17 | MildSteel | TypeId=42 (40A) | ThickId=55 | T=2,5 | Kerf/Offset=1 | Speed=4000
+17 | MildSteel | TypeId=42 (40A) | ThickId=85 | T=3 | Kerf/Offset=1 | Speed=3000
+17 | MildSteel | TypeId=42 (40A) | ThickId=86 | T=4 | Kerf/Offset=1,4 | Speed=2000
+17 | MildSteel | TypeId=42 (40A) | ThickId=87 | T=5 | Kerf/Offset=1,6 | Speed=1300
+17 | MildSteel | TypeId=42 (40A) | ThickId=88 | T=6 | Kerf/Offset=1,6 | Speed=1000
+17 | MildSteel | TypeId=54 (80A) | ThickId=89 | T=2 | Kerf/Offset=1 | Speed=9800
+17 | MildSteel | TypeId=54 (80A) | ThickId=90 | T=2,5 | Kerf/Offset=1 | Speed=8000
+17 | MildSteel | TypeId=54 (80A) | ThickId=91 | T=3 | Kerf/Offset=1,1 | Speed=6150
+17 | MildSteel | TypeId=54 (80A) | ThickId=92 | T=4 | Kerf/Offset=1,4 | Speed=4300
+17 | MildSteel | TypeId=54 (80A) | ThickId=93 | T=5 | Kerf/Offset=1,4 | Speed=3700
+17 | MildSteel | TypeId=54 (80A) | ThickId=94 | T=6 | Kerf/Offset=1,5 | Speed=3050
+17 | MildSteel | TypeId=54 (80A) | ThickId=95 | T=8 | Kerf/Offset=1,7 | Speed=2200
+17 | MildSteel | TypeId=54 (80A) | ThickId=96 | T=10 | Kerf/Offset=1,7 | Speed=1800
+17 | MildSteel | TypeId=54 (80A) | ThickId=97 | T=12 | Kerf/Offset=2 | Speed=1400
+17 | MildSteel | TypeId=54 (80A) | ThickId=98 | T=15 | Kerf/Offset=2,1 | Speed=1000
+17 | MildSteel | TypeId=54 (80A) | ThickId=99 | T=20 | Kerf/Offset=2,5 | Speed=550
+17 | MildSteel | TypeId=55 (130A) | ThickId=100 | T=3 | Kerf/Offset=1,5 | Speed=6500
+17 | MildSteel | TypeId=55 (130A) | ThickId=101 | T=4 | Kerf/Offset=1,6 | Speed=5550
+17 | MildSteel | TypeId=55 (130A) | ThickId=102 | T=5 | Kerf/Offset=1,6 | Speed=4500
+17 | MildSteel | TypeId=55 (130A) | ThickId=103 | T=6 | Kerf/Offset=1,8 | Speed=4050
+17 | MildSteel | TypeId=55 (130A) | ThickId=104 | T=8 | Kerf/Offset=2 | Speed=3300
+17 | MildSteel | TypeId=55 (130A) | ThickId=105 | T=10 | Kerf/Offset=2 | Speed=2680
+17 | MildSteel | TypeId=55 (130A) | ThickId=106 | T=12 | Kerf/Offset=2,2 | Speed=2200
+17 | MildSteel | TypeId=55 (130A) | ThickId=107 | T=15 | Kerf/Offset=2,3 | Speed=1650
+17 | MildSteel | TypeId=55 (130A) | ThickId=284 | T=18 | Kerf/Offset=2,8 | Speed=1250
+17 | MildSteel | TypeId=55 (130A) | ThickId=108 | T=20 | Kerf/Offset=2,8 | Speed=1050
+17 | MildSteel | TypeId=55 (130A) | ThickId=109 | T=25 | Kerf/Offset=3,5 | Speed=550
+17 | MildSteel | TypeId=55 (130A) | ThickId=110 | T=30 | Kerf/Offset=4 | Speed=400
+17 | MildSteel | TypeId=56 (260A) | ThickId=111 | T=6 | Kerf/Offset=2,3 | Speed=6500
+17 | MildSteel | TypeId=56 (260A) | ThickId=112 | T=8 | Kerf/Offset=2,6 | Speed=5000
+17 | MildSteel | TypeId=56 (260A) | ThickId=113 | T=10 | Kerf/Offset=2,7 | Speed=4500
+17 | MildSteel | TypeId=56 (260A) | ThickId=114 | T=12 | Kerf/Offset=3 | Speed=3900
+17 | MildSteel | TypeId=56 (260A) | ThickId=115 | T=15 | Kerf/Offset=3 | Speed=3100
+17 | MildSteel | TypeId=56 (260A) | ThickId=285 | T=18 | Kerf/Offset=3,5 | Speed=2500
+17 | MildSteel | TypeId=56 (260A) | ThickId=116 | T=20 | Kerf/Offset=3,5 | Speed=2200
+17 | MildSteel | TypeId=56 (260A) | ThickId=117 | T=22 | Kerf/Offset=3,6 | Speed=1900
+17 | MildSteel | TypeId=56 (260A) | ThickId=118 | T=25 | Kerf/Offset=3,8 | Speed=1650
+17 | MildSteel | TypeId=56 (260A) | ThickId=119 | T=28 | Kerf/Offset=4 | Speed=1450
+17 | MildSteel | TypeId=56 (260A) | ThickId=120 | T=30 | Kerf/Offset=4,2 | Speed=1250
+17 | MildSteel | TypeId=56 (260A) | ThickId=121 | T=32 | Kerf/Offset=4,2 | Speed=1100
+17 | MildSteel | TypeId=56 (260A) | ThickId=122 | T=35 | Kerf/Offset=4,3 | Speed=1000
+17 | MildSteel | TypeId=56 (260A) | ThickId=123 | T=38 | Kerf/Offset=4,3 | Speed=900
+17 | MildSteel | TypeId=56 (260A) | ThickId=124 | T=40 | Kerf/Offset=4,5 | Speed=800
+17 | MildSteel | TypeId=56 (260A) | ThickId=125 | T=45 | Kerf/Offset=4,7 | Speed=550
+17 | MildSteel | TypeId=56 (260A) | ThickId=126 | T=50 | Kerf/Offset=5,5 | Speed=400
+17 | MildSteel | TypeId=56 (260A) | ThickId=127 | T=55 | Kerf/Offset=5,7 | Speed=330
+17 | MildSteel | TypeId=56 (260A) | ThickId=128 | T=60 | Kerf/Offset=6 | Speed=250
+17 | MildSteel | TypeId=56 (260A) | ThickId=129 | T=65 | Kerf/Offset=6,2 | Speed=190
+17 | MildSteel | TypeId=110 (200A) | ThickId=471 | T=6 | Kerf/Offset=2,2 | Speed=5500
+17 | MildSteel | TypeId=110 (200A) | ThickId=472 | T=8 | Kerf/Offset=2,4 | Speed=4500
+17 | MildSteel | TypeId=110 (200A) | ThickId=473 | T=10 | Kerf/Offset=2,5 | Speed=3500
+17 | MildSteel | TypeId=110 (200A) | ThickId=474 | T=12 | Kerf/Offset=2,8 | Speed=3150
+17 | MildSteel | TypeId=110 (200A) | ThickId=475 | T=15 | Kerf/Offset=3 | Speed=2500
+17 | MildSteel | TypeId=110 (200A) | ThickId=476 | T=18 | Kerf/Offset=3,3 | Speed=2000
+17 | MildSteel | TypeId=110 (200A) | ThickId=477 | T=20 | Kerf/Offset=3,5 | Speed=1800
+17 | MildSteel | TypeId=110 (200A) | ThickId=478 | T=22 | Kerf/Offset=3,6 | Speed=1400
+17 | MildSteel | TypeId=110 (200A) | ThickId=479 | T=25 | Kerf/Offset=3,8 | Speed=1200
+17 | MildSteel | TypeId=110 (200A) | ThickId=480 | T=28 | Kerf/Offset=4 | Speed=1100
+17 | MildSteel | TypeId=110 (200A) | ThickId=481 | T=30 | Kerf/Offset=4,3 | Speed=1000
+17 | MildSteel | TypeId=110 (200A) | ThickId=482 | T=32 | Kerf/Offset=4,5 | Speed=800
+17 | MildSteel | TypeId=110 (200A) | ThickId=483 | T=35 | Kerf/Offset=4,7 | Speed=680
+17 | MildSteel | TypeId=110 (200A) | ThickId=484 | T=38 | Kerf/Offset=5 | Speed=550
+18 | StainlessSteel | TypeId=43 (45A N2N2) | ThickId=56 | T=0,8 | Kerf/Offset=0,7 | Speed=6400
+18 | StainlessSteel | TypeId=43 (45A N2N2) | ThickId=130 | T=1 | Kerf/Offset=0,7 | Speed=5900
+18 | StainlessSteel | TypeId=43 (45A N2N2) | ThickId=131 | T=1,2 | Kerf/Offset=0,8 | Speed=5400
+18 | StainlessSteel | TypeId=43 (45A N2N2) | ThickId=132 | T=1,5 | Kerf/Offset=0,8 | Speed=4650
+18 | StainlessSteel | TypeId=43 (45A N2N2) | ThickId=133 | T=2 | Kerf/Offset=0,8 | Speed=3950
+18 | StainlessSteel | TypeId=43 (45A N2N2) | ThickId=134 | T=2,5 | Kerf/Offset=1 | Speed=3300
+18 | StainlessSteel | TypeId=43 (45A N2N2) | ThickId=135 | T=3 | Kerf/Offset=1 | Speed=2550
+18 | StainlessSteel | TypeId=43 (45A N2N2) | ThickId=136 | T=4 | Kerf/Offset=1 | Speed=1600
+18 | StainlessSteel | TypeId=43 (45A N2N2) | ThickId=277 | T=5 | Kerf/Offset=1,2 | Speed=1700
+18 | StainlessSteel | TypeId=43 (45A N2N2) | ThickId=278 | T=6 | Kerf/Offset=1,3 | Speed=1800
+18 | StainlessSteel | TypeId=57 (45A F5N2) | ThickId=137 | T=0,8 | Kerf/Offset=0,7 | Speed=6200
+18 | StainlessSteel | TypeId=57 (45A F5N2) | ThickId=138 | T=1 | Kerf/Offset=0,8 | Speed=5750
+18 | StainlessSteel | TypeId=57 (45A F5N2) | ThickId=139 | T=1,2 | Kerf/Offset=0,8 | Speed=4900
+18 | StainlessSteel | TypeId=57 (45A F5N2) | ThickId=140 | T=1,5 | Kerf/Offset=0,9 | Speed=3900
+18 | StainlessSteel | TypeId=57 (45A F5N2) | ThickId=141 | T=2 | Kerf/Offset=0,9 | Speed=3200
+18 | StainlessSteel | TypeId=57 (45A F5N2) | ThickId=142 | T=2,5 | Kerf/Offset=1 | Speed=2500
+18 | StainlessSteel | TypeId=57 (45A F5N2) | ThickId=143 | T=3 | Kerf/Offset=1,1 | Speed=2000
+18 | StainlessSteel | TypeId=57 (45A F5N2) | ThickId=144 | T=4 | Kerf/Offset=1,2 | Speed=1400
+18 | StainlessSteel | TypeId=57 (45A F5N2) | ThickId=145 | T=5 | Kerf/Offset=1,3 | Speed=1050
+18 | StainlessSteel | TypeId=57 (45A F5N2) | ThickId=146 | T=6 | Kerf/Offset=1,4 | Speed=850
+18 | StainlessSteel | TypeId=58 (80A AIR AIR) | ThickId=147 | T=3 | Kerf/Offset=1,3 | Speed=3000
+18 | StainlessSteel | TypeId=58 (80A AIR AIR) | ThickId=148 | T=4 | Kerf/Offset=1,3 | Speed=2500
+18 | StainlessSteel | TypeId=58 (80A AIR AIR) | ThickId=149 | T=5 | Kerf/Offset=1,7 | Speed=2200
+18 | StainlessSteel | TypeId=58 (80A AIR AIR) | ThickId=150 | T=6 | Kerf/Offset=1,8 | Speed=1800
+18 | StainlessSteel | TypeId=58 (80A AIR AIR) | ThickId=151 | T=8 | Kerf/Offset=2,1 | Speed=1100
+18 | StainlessSteel | TypeId=58 (80A AIR AIR) | ThickId=152 | T=10 | Kerf/Offset=2,1 | Speed=800
+18 | StainlessSteel | TypeId=59 (80A F5N2) | ThickId=153 | T=4 | Kerf/Offset=1,5 | Speed=2200
+18 | StainlessSteel | TypeId=59 (80A F5N2) | ThickId=154 | T=5 | Kerf/Offset=1,8 | Speed=1450
+18 | StainlessSteel | TypeId=59 (80A F5N2) | ThickId=155 | T=6 | Kerf/Offset=2 | Speed=1225
+18 | StainlessSteel | TypeId=59 (80A F5N2) | ThickId=156 | T=8 | Kerf/Offset=2,2 | Speed=850
+18 | StainlessSteel | TypeId=59 (80A F5N2) | ThickId=157 | T=10 | Kerf/Offset=2,4 | Speed=560
+18 | StainlessSteel | TypeId=60 (130A N2N2) | ThickId=158 | T=6 | Kerf/Offset=2 | Speed=2000
+18 | StainlessSteel | TypeId=60 (130A N2N2) | ThickId=159 | T=10 | Kerf/Offset=2,5 | Speed=1300
+18 | StainlessSteel | TypeId=60 (130A N2N2) | ThickId=160 | T=12 | Kerf/Offset=2,7 | Speed=900
+18 | StainlessSteel | TypeId=60 (130A N2N2) | ThickId=161 | T=15 | Kerf/Offset=3 | Speed=670
+18 | StainlessSteel | TypeId=60 (130A N2N2) | ThickId=162 | T=20 | Kerf/Offset=4 | Speed=300
+18 | StainlessSteel | TypeId=61 (130A H35N2) | ThickId=163 | T=10 | Kerf/Offset=3 | Speed=1000
+18 | StainlessSteel | TypeId=61 (130A H35N2) | ThickId=164 | T=12 | Kerf/Offset=3,4 | Speed=850
+18 | StainlessSteel | TypeId=61 (130A H35N2) | ThickId=165 | T=15 | Kerf/Offset=3,2 | Speed=600
+18 | StainlessSteel | TypeId=61 (130A H35N2) | ThickId=166 | T=20 | Kerf/Offset=4 | Speed=400
+18 | StainlessSteel | TypeId=61 (130A H35N2) | ThickId=167 | T=25 | Kerf/Offset=4,3 | Speed=300
+18 | StainlessSteel | TypeId=62 (130A AIRAIR) | ThickId=168 | T=6 | Kerf/Offset=2 | Speed=2500
+18 | StainlessSteel | TypeId=62 (130A AIRAIR) | ThickId=169 | T=10 | Kerf/Offset=2,5 | Speed=1300
+18 | StainlessSteel | TypeId=62 (130A AIRAIR) | ThickId=170 | T=12 | Kerf/Offset=2,8 | Speed=900
+18 | StainlessSteel | TypeId=62 (130A AIRAIR) | ThickId=171 | T=15 | Kerf/Offset=3,2 | Speed=670
+18 | StainlessSteel | TypeId=62 (130A AIRAIR) | ThickId=172 | T=20 | Kerf/Offset=3,5 | Speed=300
+18 | StainlessSteel | TypeId=63 (260A AIRAIR) | ThickId=173 | T=6 | Kerf/Offset=2,5 | Speed=4000
+18 | StainlessSteel | TypeId=63 (260A AIRAIR) | ThickId=174 | T=10 | Kerf/Offset=3 | Speed=3450
+18 | StainlessSteel | TypeId=63 (260A AIRAIR) | ThickId=175 | T=12 | Kerf/Offset=3,2 | Speed=3000
+18 | StainlessSteel | TypeId=63 (260A AIRAIR) | ThickId=176 | T=15 | Kerf/Offset=3,5 | Speed=2550
+18 | StainlessSteel | TypeId=63 (260A AIRAIR) | ThickId=177 | T=20 | Kerf/Offset=3,6 | Speed=1600
+18 | StainlessSteel | TypeId=63 (260A AIRAIR) | ThickId=178 | T=25 | Kerf/Offset=3,8 | Speed=1300
+18 | StainlessSteel | TypeId=63 (260A AIRAIR) | ThickId=179 | T=30 | Kerf/Offset=4 | Speed=650
+18 | StainlessSteel | TypeId=63 (260A AIRAIR) | ThickId=180 | T=34 | Kerf/Offset=4,3 | Speed=550
+18 | StainlessSteel | TypeId=63 (260A AIRAIR) | ThickId=181 | T=40 | Kerf/Offset=4,7 | Speed=400
+18 | StainlessSteel | TypeId=63 (260A AIRAIR) | ThickId=182 | T=45 | Kerf/Offset=4,9 | Speed=350
+18 | StainlessSteel | TypeId=63 (260A AIRAIR) | ThickId=183 | T=50 | Kerf/Offset=5,1 | Speed=220
+18 | StainlessSteel | TypeId=64 (260A H35N2) | ThickId=184 | T=10 | Kerf/Offset=3,5 | Speed=1900
+18 | StainlessSteel | TypeId=64 (260A H35N2) | ThickId=185 | T=12 | Kerf/Offset=4 | Speed=1700
+18 | StainlessSteel | TypeId=64 (260A H35N2) | ThickId=186 | T=15 | Kerf/Offset=4,3 | Speed=1450
+18 | StainlessSteel | TypeId=64 (260A H35N2) | ThickId=187 | T=20 | Kerf/Offset=4,5 | Speed=1100
+18 | StainlessSteel | TypeId=64 (260A H35N2) | ThickId=188 | T=25 | Kerf/Offset=5 | Speed=750
+18 | StainlessSteel | TypeId=64 (260A H35N2) | ThickId=189 | T=30 | Kerf/Offset=5,1 | Speed=650
+18 | StainlessSteel | TypeId=64 (260A H35N2) | ThickId=190 | T=34 | Kerf/Offset=5,3 | Speed=550
+18 | StainlessSteel | TypeId=64 (260A H35N2) | ThickId=191 | T=40 | Kerf/Offset=5,6 | Speed=510
+18 | StainlessSteel | TypeId=64 (260A H35N2) | ThickId=192 | T=45 | Kerf/Offset=6,2 | Speed=390
+18 | StainlessSteel | TypeId=64 (260A H35N2) | ThickId=193 | T=50 | Kerf/Offset=7 | Speed=270
+18 | StainlessSteel | TypeId=64 (260A H35N2) | ThickId=194 | T=60 | Kerf/Offset=8,4 | Speed=200
+18 | StainlessSteel | TypeId=64 (260A H35N2) | ThickId=195 | T=100 | Kerf/Offset=10 | Speed=100
+18 | StainlessSteel | TypeId=67 (80A H35N2) | ThickId=279 | T=4 | Kerf/Offset=1,5 | Speed=2300
+18 | StainlessSteel | TypeId=67 (80A H35N2) | ThickId=280 | T=5 | Kerf/Offset=1,5 | Speed=1900
+18 | StainlessSteel | TypeId=67 (80A H35N2) | ThickId=281 | T=6 | Kerf/Offset=1,6 | Speed=1500
+18 | StainlessSteel | TypeId=67 (80A H35N2) | ThickId=282 | T=8 | Kerf/Offset=2 | Speed=1000
+19 | Aluminum | TypeId=44 (45A N2N2) | ThickId=57 | T=1,2 | Kerf/Offset=1 | Speed=5600
+19 | Aluminum | TypeId=44 (45A N2N2) | ThickId=58 | T=1,5 | Kerf/Offset=1 | Speed=4400
+19 | Aluminum | TypeId=44 (45A N2N2) | ThickId=72 | T=2 | Kerf/Offset=1,2 | Speed=4000
+19 | Aluminum | TypeId=44 (45A N2N2) | ThickId=73 | T=2,5 | Kerf/Offset=1,2 | Speed=3650
+19 | Aluminum | TypeId=44 (45A N2N2) | ThickId=74 | T=3 | Kerf/Offset=1,2 | Speed=3200
+19 | Aluminum | TypeId=44 (45A N2N2) | ThickId=75 | T=4 | Kerf/Offset=1,2 | Speed=2550
+19 | Aluminum | TypeId=44 (45A N2N2) | ThickId=76 | T=6 | Kerf/Offset=1,2 | Speed=1700
+19 | Aluminum | TypeId=45 (130A AIRAIR) | ThickId=59 | T=6 | Kerf/Offset=2 | Speed=2500
+19 | Aluminum | TypeId=45 (130A AIRAIR) | ThickId=196 | T=10 | Kerf/Offset=2,5 | Speed=1300
+19 | Aluminum | TypeId=45 (130A AIRAIR) | ThickId=257 | T=12 | Kerf/Offset=2,8 | Speed=900
+19 | Aluminum | TypeId=45 (130A AIRAIR) | ThickId=258 | T=15 | Kerf/Offset=3,2 | Speed=670
+19 | Aluminum | TypeId=45 (130A AIRAIR) | ThickId=259 | T=20 | Kerf/Offset=3,5 | Speed=300
+19 | Aluminum | TypeId=45 (130A AIRAIR) | ThickId=260 | T=25 | Kerf/Offset=3,8 | Speed=250
+19 | Aluminum | TypeId=46 (260A H35N2) | ThickId=60 | T=6 | Kerf/Offset=2,7 | Speed=7200
+19 | Aluminum | TypeId=46 (260A H35N2) | ThickId=217 | T=10 | Kerf/Offset=2,8 | Speed=6150
+19 | Aluminum | TypeId=46 (260A H35N2) | ThickId=218 | T=12 | Kerf/Offset=2,9 | Speed=5150
+19 | Aluminum | TypeId=46 (260A H35N2) | ThickId=219 | T=15 | Kerf/Offset=2,9 | Speed=3700
+19 | Aluminum | TypeId=46 (260A H35N2) | ThickId=220 | T=20 | Kerf/Offset=2,9 | Speed=2250
+19 | Aluminum | TypeId=46 (260A H35N2) | ThickId=221 | T=25 | Kerf/Offset=2,9 | Speed=1950
+19 | Aluminum | TypeId=46 (260A H35N2) | ThickId=222 | T=30 | Kerf/Offset=2,9 | Speed=1700
+19 | Aluminum | TypeId=46 (260A H35N2) | ThickId=223 | T=32 | Kerf/Offset=2,9 | Speed=1500
+19 | Aluminum | TypeId=46 (260A H35N2) | ThickId=224 | T=35 | Kerf/Offset=2,9 | Speed=1350
+19 | Aluminum | TypeId=46 (260A H35N2) | ThickId=225 | T=38 | Kerf/Offset=2,9 | Speed=1150
+19 | Aluminum | TypeId=46 (260A H35N2) | ThickId=226 | T=40 | Kerf/Offset=2,9 | Speed=1000
+19 | Aluminum | TypeId=46 (260A H35N2) | ThickId=227 | T=44 | Kerf/Offset=2,9 | Speed=700
+19 | Aluminum | TypeId=46 (260A H35N2) | ThickId=228 | T=50 | Kerf/Offset=2,9 | Speed=400
+19 | Aluminum | TypeId=51 (260A AIRAIR) | ThickId=63 | T=6 | Kerf/Offset=2,7 | Speed=7900
+19 | Aluminum | TypeId=51 (260A AIRAIR) | ThickId=206 | T=10 | Kerf/Offset=2,8 | Speed=5000
+19 | Aluminum | TypeId=51 (260A AIRAIR) | ThickId=207 | T=12 | Kerf/Offset=2,9 | Speed=4500
+19 | Aluminum | TypeId=51 (260A AIRAIR) | ThickId=208 | T=15 | Kerf/Offset=2,9 | Speed=3500
+19 | Aluminum | TypeId=51 (260A AIRAIR) | ThickId=209 | T=20 | Kerf/Offset=2,9 | Speed=2100
+19 | Aluminum | TypeId=51 (260A AIRAIR) | ThickId=210 | T=25 | Kerf/Offset=2,9 | Speed=1750
+19 | Aluminum | TypeId=51 (260A AIRAIR) | ThickId=211 | T=30 | Kerf/Offset=2,9 | Speed=1500
+19 | Aluminum | TypeId=51 (260A AIRAIR) | ThickId=212 | T=35 | Kerf/Offset=2,9 | Speed=1200
+19 | Aluminum | TypeId=51 (260A AIRAIR) | ThickId=213 | T=38 | Kerf/Offset=2,9 | Speed=1000
+19 | Aluminum | TypeId=51 (260A AIRAIR) | ThickId=214 | T=40 | Kerf/Offset=2,9 | Speed=900
+19 | Aluminum | TypeId=51 (260A AIRAIR) | ThickId=215 | T=44 | Kerf/Offset=2,9 | Speed=600
+19 | Aluminum | TypeId=51 (260A AIRAIR) | ThickId=216 | T=50 | Kerf/Offset=2,9 | Speed=400
+19 | Aluminum | TypeId=52 (130A H35N2) | ThickId=62 | T=6 | Kerf/Offset=2,7 | Speed=3000
+19 | Aluminum | TypeId=52 (130A H35N2) | ThickId=201 | T=10 | Kerf/Offset=2,7 | Speed=1600
+19 | Aluminum | TypeId=52 (130A H35N2) | ThickId=202 | T=12 | Kerf/Offset=2,8 | Speed=1450
+19 | Aluminum | TypeId=52 (130A H35N2) | ThickId=203 | T=15 | Kerf/Offset=2,8 | Speed=1300
+19 | Aluminum | TypeId=52 (130A H35N2) | ThickId=204 | T=20 | Kerf/Offset=2,9 | Speed=950
+19 | Aluminum | TypeId=52 (130A H35N2) | ThickId=205 | T=25 | Kerf/Offset=2,9 | Speed=540
+42 | 09Г2С | TypeId=111 (30A) | ThickId=485 | T=3 | Kerf/Offset=1,8 | Speed=1300
+42 | 09Г2С | TypeId=111 (30A) | ThickId=486 | T=4 | Kerf/Offset=1,9 | Speed=900
+42 | 09Г2С | TypeId=111 (30A) | ThickId=487 | T=5 | Kerf/Offset=2,1 | Speed=750
+42 | 09Г2С | TypeId=111 (30A) | ThickId=488 | T=6 | Kerf/Offset=2,3 | Speed=650
+42 | 09Г2С | TypeId=112 (40A) | ThickId=489 | T=2 | Kerf/Offset=0,8 | Speed=4800
+42 | 09Г2С | TypeId=112 (40A) | ThickId=490 | T=4 | Kerf/Offset=1,4 | Speed=2000
+42 | 09Г2С | TypeId=112 (40A) | ThickId=491 | T=6 | Kerf/Offset=1,6 | Speed=1000
+42 | 09Г2С | TypeId=113 (80A) | ThickId=704 | T=3 | Kerf/Offset=1,1 | Speed=6150
+42 | 09Г2С | TypeId=113 (80A) | ThickId=492 | T=4 | Kerf/Offset=1,4 | Speed=4300
+42 | 09Г2С | TypeId=113 (80A) | ThickId=493 | T=6 | Kerf/Offset=1,5 | Speed=3050
+42 | 09Г2С | TypeId=113 (80A) | ThickId=494 | T=8 | Kerf/Offset=1,7 | Speed=2200
+42 | 09Г2С | TypeId=113 (80A) | ThickId=495 | T=10 | Kerf/Offset=1,7 | Speed=1800
+42 | 09Г2С | TypeId=113 (80A) | ThickId=496 | T=12 | Kerf/Offset=2 | Speed=1400
+42 | 09Г2С | TypeId=113 (80A) | ThickId=497 | T=14 | Kerf/Offset=2,1 | Speed=1050
+42 | 09Г2С | TypeId=113 (80A) | ThickId=498 | T=16 | Kerf/Offset=2,2 | Speed=900
+42 | 09Г2С | TypeId=113 (80A) | ThickId=499 | T=18 | Kerf/Offset=2,4 | Speed=650
+42 | 09Г2С | TypeId=113 (80A) | ThickId=500 | T=20 | Kerf/Offset=2,5 | Speed=550
+42 | 09Г2С | TypeId=114 (130A) | ThickId=501 | T=4 | Kerf/Offset=1,6 | Speed=5550
+42 | 09Г2С | TypeId=114 (130A) | ThickId=502 | T=6 | Kerf/Offset=1,8 | Speed=4050
+42 | 09Г2С | TypeId=114 (130A) | ThickId=503 | T=8 | Kerf/Offset=2 | Speed=3300
+42 | 09Г2С | TypeId=114 (130A) | ThickId=504 | T=10 | Kerf/Offset=2 | Speed=2680
+42 | 09Г2С | TypeId=114 (130A) | ThickId=505 | T=12 | Kerf/Offset=2,2 | Speed=2200
+42 | 09Г2С | TypeId=114 (130A) | ThickId=506 | T=14 | Kerf/Offset=2,3 | Speed=1700
+42 | 09Г2С | TypeId=114 (130A) | ThickId=507 | T=16 | Kerf/Offset=2,5 | Speed=1470
+42 | 09Г2С | TypeId=114 (130A) | ThickId=508 | T=18 | Kerf/Offset=2,8 | Speed=1250
+42 | 09Г2С | TypeId=114 (130A) | ThickId=509 | T=20 | Kerf/Offset=2,8 | Speed=1050
+42 | 09Г2С | TypeId=114 (130A) | ThickId=510 | T=22 | Kerf/Offset=3 | Speed=700
+42 | 09Г2С | TypeId=114 (130A) | ThickId=511 | T=25 | Kerf/Offset=3,5 | Speed=550
+42 | 09Г2С | TypeId=114 (130A) | ThickId=512 | T=30 | Kerf/Offset=4 | Speed=400
+42 | 09Г2С | TypeId=115 (260A) | ThickId=513 | T=6 | Kerf/Offset=2,3 | Speed=6500
+42 | 09Г2С | TypeId=115 (260A) | ThickId=514 | T=8 | Kerf/Offset=2,6 | Speed=5000
+42 | 09Г2С | TypeId=115 (260A) | ThickId=515 | T=10 | Kerf/Offset=2,7 | Speed=4500
+42 | 09Г2С | TypeId=115 (260A) | ThickId=516 | T=12 | Kerf/Offset=3 | Speed=3900
+42 | 09Г2С | TypeId=115 (260A) | ThickId=517 | T=14 | Kerf/Offset=3,1 | Speed=3150
+42 | 09Г2С | TypeId=115 (260A) | ThickId=518 | T=16 | Kerf/Offset=3,2 | Speed=3000
+42 | 09Г2С | TypeId=115 (260A) | ThickId=519 | T=18 | Kerf/Offset=3,5 | Speed=2500
+42 | 09Г2С | TypeId=115 (260A) | ThickId=520 | T=20 | Kerf/Offset=3,5 | Speed=2200
+42 | 09Г2С | TypeId=115 (260A) | ThickId=521 | T=22 | Kerf/Offset=3,6 | Speed=1900
+42 | 09Г2С | TypeId=115 (260A) | ThickId=522 | T=25 | Kerf/Offset=3,8 | Speed=1650
+42 | 09Г2С | TypeId=115 (260A) | ThickId=523 | T=30 | Kerf/Offset=4,2 | Speed=1250
+43 | Ст3 | TypeId=116 (30A) | ThickId=524 | T=0,5 | Kerf/Offset=1 | Speed=5400
+43 | Ст3 | TypeId=116 (30A) | ThickId=525 | T=1,2 | Kerf/Offset=1,4 | Speed=2900
+43 | Ст3 | TypeId=116 (30A) | ThickId=526 | T=1,5 | Kerf/Offset=1,6 | Speed=2200
+43 | Ст3 | TypeId=116 (30A) | ThickId=527 | T=2 | Kerf/Offset=1,7 | Speed=1500
+43 | Ст3 | TypeId=116 (30A) | ThickId=528 | T=3 | Kerf/Offset=1,8 | Speed=1300
+43 | Ст3 | TypeId=116 (30A) | ThickId=529 | T=4 | Kerf/Offset=1,9 | Speed=900
+43 | Ст3 | TypeId=116 (30A) | ThickId=530 | T=5 | Kerf/Offset=2,1 | Speed=750
+43 | Ст3 | TypeId=116 (30A) | ThickId=531 | T=6 | Kerf/Offset=2,3 | Speed=650
+43 | Ст3 | TypeId=117 (40A) | ThickId=532 | T=2 | Kerf/Offset=0,8 | Speed=4800
+43 | Ст3 | TypeId=117 (40A) | ThickId=533 | T=3 | Kerf/Offset=1 | Speed=3000
+43 | Ст3 | TypeId=117 (40A) | ThickId=534 | T=4 | Kerf/Offset=1,4 | Speed=2000
+43 | Ст3 | TypeId=117 (40A) | ThickId=535 | T=5 | Kerf/Offset=1,6 | Speed=1300
+43 | Ст3 | TypeId=117 (40A) | ThickId=536 | T=6 | Kerf/Offset=1,6 | Speed=1000
+43 | Ст3 | TypeId=118 (80A) | ThickId=537 | T=2 | Kerf/Offset=1 | Speed=9800
+43 | Ст3 | TypeId=118 (80A) | ThickId=538 | T=3 | Kerf/Offset=1,1 | Speed=6150
+43 | Ст3 | TypeId=118 (80A) | ThickId=539 | T=4 | Kerf/Offset=1,4 | Speed=4300
+43 | Ст3 | TypeId=118 (80A) | ThickId=540 | T=6 | Kerf/Offset=1,5 | Speed=3050
+43 | Ст3 | TypeId=118 (80A) | ThickId=541 | T=8 | Kerf/Offset=1,7 | Speed=2200
+43 | Ст3 | TypeId=118 (80A) | ThickId=542 | T=10 | Kerf/Offset=1,7 | Speed=1800
+43 | Ст3 | TypeId=118 (80A) | ThickId=543 | T=12 | Kerf/Offset=2 | Speed=1400
+43 | Ст3 | TypeId=118 (80A) | ThickId=544 | T=14 | Kerf/Offset=2,1 | Speed=1050
+43 | Ст3 | TypeId=118 (80A) | ThickId=545 | T=16 | Kerf/Offset=2,2 | Speed=900
+43 | Ст3 | TypeId=118 (80A) | ThickId=546 | T=20 | Kerf/Offset=2,5 | Speed=550
+43 | Ст3 | TypeId=119 (130A) | ThickId=547 | T=3 | Kerf/Offset=1,5 | Speed=6500
+43 | Ст3 | TypeId=119 (130A) | ThickId=548 | T=4 | Kerf/Offset=1,6 | Speed=5550
+43 | Ст3 | TypeId=119 (130A) | ThickId=549 | T=5 | Kerf/Offset=1,6 | Speed=4500
+43 | Ст3 | TypeId=119 (130A) | ThickId=550 | T=6 | Kerf/Offset=1,8 | Speed=4050
+43 | Ст3 | TypeId=119 (130A) | ThickId=551 | T=8 | Kerf/Offset=2 | Speed=3300
+43 | Ст3 | TypeId=119 (130A) | ThickId=552 | T=10 | Kerf/Offset=2 | Speed=2680
+43 | Ст3 | TypeId=119 (130A) | ThickId=553 | T=12 | Kerf/Offset=2,2 | Speed=2200
+43 | Ст3 | TypeId=119 (130A) | ThickId=554 | T=14 | Kerf/Offset=2,3 | Speed=1700
+43 | Ст3 | TypeId=119 (130A) | ThickId=555 | T=16 | Kerf/Offset=2,5 | Speed=1470
+43 | Ст3 | TypeId=119 (130A) | ThickId=556 | T=18 | Kerf/Offset=2,8 | Speed=1250
+43 | Ст3 | TypeId=119 (130A) | ThickId=557 | T=20 | Kerf/Offset=2,8 | Speed=1050
+43 | Ст3 | TypeId=119 (130A) | ThickId=558 | T=22 | Kerf/Offset=3 | Speed=700
+43 | Ст3 | TypeId=119 (130A) | ThickId=559 | T=25 | Kerf/Offset=3,5 | Speed=550
+43 | Ст3 | TypeId=120 (260A) | ThickId=560 | T=6 | Kerf/Offset=2,3 | Speed=6500
+43 | Ст3 | TypeId=120 (260A) | ThickId=561 | T=8 | Kerf/Offset=2,6 | Speed=5000
+43 | Ст3 | TypeId=120 (260A) | ThickId=562 | T=10 | Kerf/Offset=2,7 | Speed=4500
+43 | Ст3 | TypeId=120 (260A) | ThickId=563 | T=14 | Kerf/Offset=3,1 | Speed=3150
+43 | Ст3 | TypeId=120 (260A) | ThickId=564 | T=16 | Kerf/Offset=3,2 | Speed=3000
+43 | Ст3 | TypeId=120 (260A) | ThickId=565 | T=20 | Kerf/Offset=3,5 | Speed=2200
+44 | Сталь20 | TypeId=121 (30A) | ThickId=566 | T=4 | Kerf/Offset=1,9 | Speed=900
+44 | Сталь20 | TypeId=121 (30A) | ThickId=567 | T=6 | Kerf/Offset=2,3 | Speed=650
+44 | Сталь20 | TypeId=122 (40A) | ThickId=568 | T=4 | Kerf/Offset=1,4 | Speed=2000
+44 | Сталь20 | TypeId=122 (40A) | ThickId=569 | T=6 | Kerf/Offset=1,6 | Speed=1000
+44 | Сталь20 | TypeId=123 (80A) | ThickId=570 | T=4 | Kerf/Offset=1,4 | Speed=4300
+44 | Сталь20 | TypeId=123 (80A) | ThickId=571 | T=6 | Kerf/Offset=1,5 | Speed=3050
+44 | Сталь20 | TypeId=124 (130A) | ThickId=572 | T=4 | Kerf/Offset=1,6 | Speed=5550
+44 | Сталь20 | TypeId=124 (130A) | ThickId=573 | T=6 | Kerf/Offset=1,8 | Speed=4050
+44 | Сталь20 | TypeId=125 (260A) | ThickId=574 | T=6 | Kerf/Offset=2,3 | Speed=6500
+44 | Сталь20 | TypeId=125 (260A) | ThickId=575 | T=50 | Kerf/Offset=5,5 | Speed=400
+45 | Сталь35 | TypeId=126 (80A) | ThickId=576 | T=12 | Kerf/Offset=2 | Speed=1400
+45 | Сталь35 | TypeId=126 (80A) | ThickId=577 | T=14 | Kerf/Offset=2,1 | Speed=1050
+45 | Сталь35 | TypeId=126 (80A) | ThickId=578 | T=16 | Kerf/Offset=2,2 | Speed=900
+45 | Сталь35 | TypeId=126 (80A) | ThickId=579 | T=20 | Kerf/Offset=2,5 | Speed=550
+45 | Сталь35 | TypeId=127 (130A) | ThickId=580 | T=12 | Kerf/Offset=2,2 | Speed=2200
+45 | Сталь35 | TypeId=127 (130A) | ThickId=581 | T=14 | Kerf/Offset=2,3 | Speed=1700
+45 | Сталь35 | TypeId=127 (130A) | ThickId=582 | T=16 | Kerf/Offset=2,5 | Speed=1470
+45 | Сталь35 | TypeId=127 (130A) | ThickId=583 | T=20 | Kerf/Offset=2,8 | Speed=1050
+45 | Сталь35 | TypeId=128 (260A) | ThickId=584 | T=12 | Kerf/Offset=3 | Speed=3900
+45 | Сталь35 | TypeId=128 (260A) | ThickId=585 | T=14 | Kerf/Offset=3,1 | Speed=3150
+45 | Сталь35 | TypeId=128 (260A) | ThickId=586 | T=16 | Kerf/Offset=3,2 | Speed=3000
+45 | Сталь35 | TypeId=128 (260A) | ThickId=587 | T=20 | Kerf/Offset=3,5 | Speed=2200
+45 | Сталь35 | TypeId=128 (260A) | ThickId=588 | T=30 | Kerf/Offset=4,2 | Speed=1250
+45 | Сталь35 | TypeId=128 (260A) | ThickId=589 | T=50 | Kerf/Offset=5,5 | Speed=400
+46 | Сталь45 | TypeId=129 (130A) | ThickId=590 | T=20 | Kerf/Offset=2,8 | Speed=1050
+46 | Сталь45 | TypeId=130 (260A) | ThickId=591 | T=20 | Kerf/Offset=3,5 | Speed=2200
+46 | Сталь45 | TypeId=130 (260A) | ThickId=592 | T=40 | Kerf/Offset=4,5 | Speed=800
+46 | Сталь45 | TypeId=130 (260A) | ThickId=593 | T=50 | Kerf/Offset=5,5 | Speed=400
+47 | Сталь40Х | TypeId=131 (80A) | ThickId=594 | T=12 | Kerf/Offset=2 | Speed=1400
+47 | Сталь40Х | TypeId=132 (130A) | ThickId=595 | T=12 | Kerf/Offset=2,2 | Speed=2200
+47 | Сталь40Х | TypeId=132 (130A) | ThickId=596 | T=30 | Kerf/Offset=4 | Speed=400
+47 | Сталь40Х | TypeId=133 (260A) | ThickId=597 | T=12 | Kerf/Offset=3 | Speed=3900
+47 | Сталь40Х | TypeId=133 (260A) | ThickId=598 | T=30 | Kerf/Offset=4,2 | Speed=1250
+47 | Сталь40Х | TypeId=133 (260A) | ThickId=599 | T=40 | Kerf/Offset=4,5 | Speed=800
+48 | Hardox 400 | TypeId=134 (40A) | ThickId=600 | T=5 | Kerf/Offset=1,6 | Speed=1300
+48 | Hardox 400 | TypeId=135 (80A) | ThickId=601 | T=5 | Kerf/Offset=1,4 | Speed=3700
+48 | Hardox 400 | TypeId=135 (80A) | ThickId=602 | T=10 | Kerf/Offset=1,7 | Speed=1800
+48 | Hardox 400 | TypeId=136 (130A) | ThickId=603 | T=5 | Kerf/Offset=1,6 | Speed=4500
+48 | Hardox 400 | TypeId=136 (130A) | ThickId=604 | T=10 | Kerf/Offset=2 | Speed=2680
+48 | Hardox 400 | TypeId=137 (260A) | ThickId=605 | T=10 | Kerf/Offset=2,7 | Speed=4500
+49 | Hardox 450 | TypeId=138 (40A) | ThickId=606 | T=5 | Kerf/Offset=1,6 | Speed=1300
+49 | Hardox 450 | TypeId=138 (40A) | ThickId=607 | T=6 | Kerf/Offset=1,6 | Speed=1000
+49 | Hardox 450 | TypeId=139 (80A) | ThickId=608 | T=5 | Kerf/Offset=1,4 | Speed=3700
+49 | Hardox 450 | TypeId=139 (80A) | ThickId=609 | T=6 | Kerf/Offset=1,5 | Speed=3050
+49 | Hardox 450 | TypeId=140 (130A) | ThickId=610 | T=5 | Kerf/Offset=1,6 | Speed=4500
+49 | Hardox 450 | TypeId=140 (130A) | ThickId=611 | T=6 | Kerf/Offset=1,8 | Speed=4050
+49 | Hardox 450 | TypeId=141 (260A) | ThickId=612 | T=6 | Kerf/Offset=2,3 | Speed=6500
+50 | 03Х18Н11 | TypeId=142 (45A N2N2) | ThickId=613 | T=0,8 | Kerf/Offset=0,7 | Speed=6400
+50 | 03Х18Н11 | TypeId=142 (45A N2N2) | ThickId=614 | T=2 | Kerf/Offset=0,8 | Speed=3950
+50 | 03Х18Н11 | TypeId=143 (45A F5N2) | ThickId=615 | T=0,8 | Kerf/Offset=0,7 | Speed=6200
+50 | 03Х18Н11 | TypeId=143 (45A F5N2) | ThickId=616 | T=2 | Kerf/Offset=0,9 | Speed=3200
+51 | 08Х13 | TypeId=144 (80A AIR AIR) | ThickId=617 | T=10 | Kerf/Offset=2,1 | Speed=800
+51 | 08Х13 | TypeId=145 (80A F5N2) | ThickId=618 | T=10 | Kerf/Offset=2,4 | Speed=560
+51 | 08Х13 | TypeId=146 (130A N2N2) | ThickId=619 | T=10 | Kerf/Offset=2,5 | Speed=1300
+51 | 08Х13 | TypeId=147 (130A H35N2) | ThickId=620 | T=10 | Kerf/Offset=3 | Speed=1000
+51 | 08Х13 | TypeId=148 (130A AIRAIR) | ThickId=621 | T=10 | Kerf/Offset=2,5 | Speed=1300
+51 | 08Х13 | TypeId=149 (260A AIRAIR) | ThickId=622 | T=10 | Kerf/Offset=3 | Speed=3450
+51 | 08Х13 | TypeId=150 (260A H35N2) | ThickId=623 | T=10 | Kerf/Offset=3,5 | Speed=1900
+52 | 08Х18Н10 | TypeId=151 (45A N2N2) | ThickId=624 | T=2 | Kerf/Offset=0,8 | Speed=3950
+52 | 08Х18Н10 | TypeId=152 (45A F5N2) | ThickId=625 | T=2 | Kerf/Offset=0,9 | Speed=3200
+52 | 08Х18Н10 | TypeId=153 (80A AIR AIR) | ThickId=626 | T=10 | Kerf/Offset=2,1 | Speed=800
+52 | 08Х18Н10 | TypeId=154 (80A F5N2) | ThickId=627 | T=10 | Kerf/Offset=2,4 | Speed=560
+52 | 08Х18Н10 | TypeId=155 (130A N2N2) | ThickId=628 | T=10 | Kerf/Offset=2,5 | Speed=1300
+52 | 08Х18Н10 | TypeId=156 (130A H35N2) | ThickId=629 | T=10 | Kerf/Offset=3 | Speed=1000
+52 | 08Х18Н10 | TypeId=157 (130A AIRAIR) | ThickId=630 | T=10 | Kerf/Offset=2,5 | Speed=1300
+52 | 08Х18Н10 | TypeId=158 (260A AIRAIR) | ThickId=631 | T=10 | Kerf/Offset=3 | Speed=3450
+52 | 08Х18Н10 | TypeId=159 (260A H35N2) | ThickId=632 | T=10 | Kerf/Offset=3,5 | Speed=1900
+53 | 12Х18Н10Т | TypeId=160 (80A) | ThickId=633 | T=4 | Kerf/Offset=1,4 | Speed=4300
+53 | 12Х18Н10Т | TypeId=161 (45A N2N2) | ThickId=634 | T=1,2 | Kerf/Offset=0,8 | Speed=5400
+53 | 12Х18Н10Т | TypeId=161 (45A N2N2) | ThickId=635 | T=1,5 | Kerf/Offset=0,8 | Speed=4650
+53 | 12Х18Н10Т | TypeId=161 (45A N2N2) | ThickId=636 | T=2 | Kerf/Offset=0,8 | Speed=3950
+53 | 12Х18Н10Т | TypeId=161 (45A N2N2) | ThickId=637 | T=3 | Kerf/Offset=1 | Speed=2550
+53 | 12Х18Н10Т | TypeId=161 (45A N2N2) | ThickId=638 | T=4 | Kerf/Offset=1 | Speed=1600
+53 | 12Х18Н10Т | TypeId=162 (45A F5N2) | ThickId=639 | T=1,2 | Kerf/Offset=0,8 | Speed=4900
+53 | 12Х18Н10Т | TypeId=162 (45A F5N2) | ThickId=640 | T=1,5 | Kerf/Offset=0,9 | Speed=3900
+53 | 12Х18Н10Т | TypeId=162 (45A F5N2) | ThickId=641 | T=2 | Kerf/Offset=0,9 | Speed=3200
+53 | 12Х18Н10Т | TypeId=162 (45A F5N2) | ThickId=642 | T=3 | Kerf/Offset=1,1 | Speed=2000
+53 | 12Х18Н10Т | TypeId=162 (45A F5N2) | ThickId=643 | T=4 | Kerf/Offset=1,2 | Speed=1400
+53 | 12Х18Н10Т | TypeId=163 (80A AIR AIR) | ThickId=644 | T=3 | Kerf/Offset=1,3 | Speed=3000
+53 | 12Х18Н10Т | TypeId=163 (80A AIR AIR) | ThickId=645 | T=4 | Kerf/Offset=1,3 | Speed=2500
+53 | 12Х18Н10Т | TypeId=163 (80A AIR AIR) | ThickId=646 | T=10 | Kerf/Offset=2,1 | Speed=800
+53 | 12Х18Н10Т | TypeId=164 (80A F5N2) | ThickId=647 | T=4 | Kerf/Offset=1,5 | Speed=2200
+53 | 12Х18Н10Т | TypeId=164 (80A F5N2) | ThickId=648 | T=10 | Kerf/Offset=2,4 | Speed=560
+53 | 12Х18Н10Т | TypeId=165 (130A N2N2) | ThickId=649 | T=10 | Kerf/Offset=2,5 | Speed=1300
+53 | 12Х18Н10Т | TypeId=166 (130A H35N2) | ThickId=650 | T=10 | Kerf/Offset=3 | Speed=1000
+53 | 12Х18Н10Т | TypeId=167 (130A AIRAIR) | ThickId=651 | T=10 | Kerf/Offset=2,5 | Speed=1300
+53 | 12Х18Н10Т | TypeId=168 (260A AIRAIR) | ThickId=652 | T=10 | Kerf/Offset=3 | Speed=3450
+53 | 12Х18Н10Т | TypeId=169 (260A H35N2) | ThickId=653 | T=10 | Kerf/Offset=3,5 | Speed=1900
+53 | 12Х18Н10Т | TypeId=170 (80A H35N2) | ThickId=654 | T=4 | Kerf/Offset=1,5 | Speed=2300
+54 | 20Х23Н18 | TypeId=171 (80A) | ThickId=655 | T=3 | Kerf/Offset=1,1 | Speed=6150
+54 | 20Х23Н18 | TypeId=172 (45A N2N2) | ThickId=656 | T=1,2 | Kerf/Offset=0,8 | Speed=5400
+54 | 20Х23Н18 | TypeId=172 (45A N2N2) | ThickId=657 | T=2 | Kerf/Offset=0,8 | Speed=3950
+54 | 20Х23Н18 | TypeId=172 (45A N2N2) | ThickId=658 | T=3 | Kerf/Offset=1 | Speed=2550
+54 | 20Х23Н18 | TypeId=172 (45A N2N2) | ThickId=659 | T=4 | Kerf/Offset=1 | Speed=1600
+54 | 20Х23Н18 | TypeId=172 (45A N2N2) | ThickId=660 | T=6 | Kerf/Offset=1,3 | Speed=1800
+54 | 20Х23Н18 | TypeId=173 (45A F5N2) | ThickId=661 | T=1,2 | Kerf/Offset=0,8 | Speed=4900
+54 | 20Х23Н18 | TypeId=173 (45A F5N2) | ThickId=662 | T=2 | Kerf/Offset=0,9 | Speed=3200
+54 | 20Х23Н18 | TypeId=173 (45A F5N2) | ThickId=663 | T=3 | Kerf/Offset=1,1 | Speed=2000
+54 | 20Х23Н18 | TypeId=173 (45A F5N2) | ThickId=664 | T=4 | Kerf/Offset=1,2 | Speed=1400
+54 | 20Х23Н18 | TypeId=173 (45A F5N2) | ThickId=665 | T=6 | Kerf/Offset=1,4 | Speed=850
+54 | 20Х23Н18 | TypeId=174 (80A AIR AIR) | ThickId=666 | T=3 | Kerf/Offset=1,3 | Speed=3000
+54 | 20Х23Н18 | TypeId=174 (80A AIR AIR) | ThickId=667 | T=4 | Kerf/Offset=1,3 | Speed=2500
+54 | 20Х23Н18 | TypeId=174 (80A AIR AIR) | ThickId=668 | T=6 | Kerf/Offset=1,8 | Speed=1800
+54 | 20Х23Н18 | TypeId=174 (80A AIR AIR) | ThickId=669 | T=8 | Kerf/Offset=2,1 | Speed=1100
+54 | 20Х23Н18 | TypeId=174 (80A AIR AIR) | ThickId=670 | T=10 | Kerf/Offset=2,1 | Speed=800
+54 | 20Х23Н18 | TypeId=175 (80A F5N2) | ThickId=671 | T=4 | Kerf/Offset=1,5 | Speed=2200
+54 | 20Х23Н18 | TypeId=175 (80A F5N2) | ThickId=672 | T=6 | Kerf/Offset=2 | Speed=1225
+54 | 20Х23Н18 | TypeId=175 (80A F5N2) | ThickId=673 | T=8 | Kerf/Offset=2,2 | Speed=850
+54 | 20Х23Н18 | TypeId=175 (80A F5N2) | ThickId=674 | T=10 | Kerf/Offset=2,4 | Speed=560
+54 | 20Х23Н18 | TypeId=176 (130A N2N2) | ThickId=675 | T=6 | Kerf/Offset=2 | Speed=2000
+54 | 20Х23Н18 | TypeId=176 (130A N2N2) | ThickId=676 | T=8 | Kerf/Offset=2,3 | Speed=1600
+54 | 20Х23Н18 | TypeId=176 (130A N2N2) | ThickId=677 | T=10 | Kerf/Offset=2,5 | Speed=1300
+54 | 20Х23Н18 | TypeId=177 (130A H35N2) | ThickId=678 | T=10 | Kerf/Offset=3 | Speed=1000
+54 | 20Х23Н18 | TypeId=178 (130A AIRAIR) | ThickId=679 | T=8 | Kerf/Offset=2,3 | Speed=1600
+54 | 20Х23Н18 | TypeId=178 (130A AIRAIR) | ThickId=680 | T=10 | Kerf/Offset=2,5 | Speed=1300
+54 | 20Х23Н18 | TypeId=179 (260A AIRAIR) | ThickId=681 | T=6 | Kerf/Offset=2,5 | Speed=4000
+54 | 20Х23Н18 | TypeId=179 (260A AIRAIR) | ThickId=682 | T=8 | Kerf/Offset=2,7 | Speed=3700
+54 | 20Х23Н18 | TypeId=179 (260A AIRAIR) | ThickId=683 | T=10 | Kerf/Offset=3 | Speed=3450
+54 | 20Х23Н18 | TypeId=180 (260A H35N2) | ThickId=684 | T=10 | Kerf/Offset=3,5 | Speed=1900
+54 | 20Х23Н18 | TypeId=181 (80A H35N2) | ThickId=685 | T=4 | Kerf/Offset=1,5 | Speed=2300
+54 | 20Х23Н18 | TypeId=181 (80A H35N2) | ThickId=686 | T=6 | Kerf/Offset=1,6 | Speed=1500
+54 | 20Х23Н18 | TypeId=181 (80A H35N2) | ThickId=687 | T=8 | Kerf/Offset=2 | Speed=1000
+55 | Лист ромб 3 | TypeId=182 (30A) | ThickId=688 | T=3 | Kerf/Offset=1,85 | Speed=1100
+55 | Лист ромб 3 | TypeId=183 (40A) | ThickId=689 | T=3 | Kerf/Offset=1,2 | Speed=2500
+55 | Лист ромб 3 | TypeId=184 (80A) | ThickId=690 | T=3 | Kerf/Offset=1,25 | Speed=5250
+55 | Лист ромб 3 | TypeId=185 (130A) | ThickId=691 | T=3 | Kerf/Offset=1,55 | Speed=6100
+56 | Лист ромб 4 | TypeId=186 (30A) | ThickId=705 | T=4 | Kerf/Offset=2 | Speed=830
+56 | Лист ромб 4 | TypeId=187 (40A) | ThickId=706 | T=4 | Kerf/Offset=1,5 | Speed=1700
+56 | Лист ромб 4 | TypeId=188 (80A) | ThickId=707 | T=4 | Kerf/Offset=1,4 | Speed=4000
+56 | Лист ромб 4 | TypeId=189 (130A) | ThickId=708 | T=4 | Kerf/Offset=1,6 | Speed=5000
+57 | Лист чечевица 3 | TypeId=190 (30A) | ThickId=696 | T=3 | Kerf/Offset=1,85 | Speed=1100
+57 | Лист чечевица 3 | TypeId=191 (40A) | ThickId=697 | T=3 | Kerf/Offset=1,2 | Speed=2500
+57 | Лист чечевица 3 | TypeId=192 (80A) | ThickId=698 | T=3 | Kerf/Offset=1,25 | Speed=5250
+57 | Лист чечевица 3 | TypeId=193 (130A) | ThickId=699 | T=3 | Kerf/Offset=1,55 | Speed=6100
+58 | Лист чечевица 4 | TypeId=194 (30A) | ThickId=700 | T=4 | Kerf/Offset=2 | Speed=830
+58 | Лист чечевица 4 | TypeId=195 (40A) | ThickId=701 | T=4 | Kerf/Offset=1,5 | Speed=1700
+58 | Лист чечевица 4 | TypeId=196 (80A) | ThickId=702 | T=4 | Kerf/Offset=1,4 | Speed=4000
+58 | Лист чечевица 4 | TypeId=197 (130A) | ThickId=703 | T=4 | Kerf/Offset=1,6 | Speed=5000

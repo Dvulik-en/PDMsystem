@@ -1,0 +1,73 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:BKMsystem.Views"
+        x:Class="BKMsystem.Views.PrintSheetsDialog"
+        Title="Печать листов раскроя (PDF)"
+        Width="580" Height="560"
+        MinWidth="460" MinHeight="400"
+        WindowStartupLocation="CenterOwner"
+        Background="#1E1E1E"
+        Icon="/Assets/app-logo-256.png">
+
+    <Grid Margin="18" RowDefinitions="Auto,Auto,Auto,*,Auto">
+        <TextBlock Grid.Row="0" Text="Выберите принтер и листы для печати"
+                   FontSize="18" FontWeight="Bold" Foreground="#00E5FF" Margin="0,0,0,12"/>
+
+        <!-- Принтер и количество копий -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,110" Margin="0,0,0,12">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <TextBlock Text="Принтер" Foreground="#AAAAAA" FontSize="12"/>
+                <ComboBox x:Name="PrinterComboBox" HorizontalAlignment="Stretch"/>
+            </StackPanel>
+            <Button Grid.Column="1" Content="🔄" Margin="8,20,12,0" Padding="10,6"
+                    Click="OnRefreshPrintersClick" Background="#333" Foreground="White"
+                    ToolTip.Tip="Обновить список принтеров"/>
+            <StackPanel Grid.Column="2" Spacing="4">
+                <TextBlock Text="Копий" Foreground="#AAAAAA" FontSize="12"/>
+                <NumericUpDown x:Name="CopiesBox" Minimum="1" Maximum="50" Value="1" FormatString="0"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Быстрые кнопки выбора -->
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,*" Margin="0,0,0,8">
+            <Button Grid.Column="0" Content="☑ Выбрать все" Click="OnSelectAllClick"
+                    Background="#2D2D2D" Foreground="White" Padding="10,5" Margin="0,0,8,0"/>
+            <Button Grid.Column="1" Content="☐ Снять все" Click="OnClearAllClick"
+                    Background="#2D2D2D" Foreground="White" Padding="10,5"/>
+            <TextBlock Grid.Column="2" x:Name="SelectedCountText" Text="Выбрано листов: 0"
+                       Foreground="#80DEEA" FontWeight="SemiBold"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- Список листов с чекбоксами -->
+        <Border Grid.Row="3" Background="#141414" BorderBrush="#333" BorderThickness="1" CornerRadius="6" Padding="8">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="SheetsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="views:PrintableSheetItem">
+                            <Border Background="#1F1F24" CornerRadius="5" Padding="10,7" Margin="0,0,0,5">
+                                <CheckBox IsChecked="{Binding IsSelected}" Foreground="White">
+                                    <StackPanel Spacing="1">
+                                        <TextBlock Text="{Binding Title}" Foreground="White" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding Subtitle}" Foreground="#9E9E9E" FontSize="11" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </CheckBox>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Кнопки подтверждения -->
+        <Grid Grid.Row="4" ColumnDefinitions="*,Auto,Auto" Margin="0,14,0,0">
+            <TextBlock Grid.Column="0" x:Name="HintText" Foreground="#8E8E93" FontSize="11"
+                       VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,10,0"/>
+            <Button Grid.Column="1" Content="Отмена" Click="OnCancelClick"
+                    Background="#333" Foreground="White" Padding="14,8" Margin="0,0,10,0"/>
+            <Button Grid.Column="2" x:Name="PrintButton" Content="🖨 Печатать выбранные"
+                    Click="OnPrintClick" Background="#2E7D32" Foreground="White"
+                    FontWeight="Bold" Padding="16,8"/>
+        </Grid>
+    </Grid>
+</Window>

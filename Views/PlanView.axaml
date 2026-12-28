@@ -1,0 +1,392 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BKMsystem.ViewModels"
+             xmlns:models="using:BKMsystem.Models"
+             xmlns:views="using:BKMsystem.Views"
+             xmlns:services="using:BKMsystem.Services"
+             x:Class="BKMsystem.Views.PlanView"
+             x:DataType="vm:PlanViewModel">
+
+    <UserControl.Styles>
+        <!-- Подсветка обязательного поля "Причина дорезки", когда попытались поставить
+             дорезку без него (см. PlanViewModel.UrgentReasonMissing) -->
+        <Style Selector="TextBox.error">
+            <Setter Property="BorderBrush" Value="#FF5252"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+
+        <!-- Убираем стандартные отступы и подсветку элементов у виртуализированного ListBox пула -->
+        <Style Selector="ListBox.PoolVirtualList">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+        <Style Selector="ListBox.PoolVirtualList ListBoxItem">
+            <Setter Property="Padding" Value="0,1"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        </Style>
+        <Style Selector="ListBox.PoolVirtualList ListBoxItem:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="ListBox.PoolVirtualList ListBoxItem:selected /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Вся вкладка теперь скроллится целиком по вертикали: на несвёрнутом/маленьком окне
+         часть блоков (особенно правая панель плиток и дерево плана) раньше просто обрезались
+         без возможности прокрутки. Внутренние сетки больше не растягиваются на "всё
+         оставшееся место" (никаких RowDefinitions="*") — каждый блок занимает ровно
+         столько, сколько нужно его содержимому, а лишнее уходит в общий вертикальный скролл. -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <Grid ColumnDefinitions="*, 10, 440" Margin="15">
+
+        <!-- ================= ЛЕВАЯ ЧАСТЬ: быстрый статус + срочная дорезка + календарь + дерево плана ================= -->
+        <Grid Grid.Column="0" MinWidth="520" RowDefinitions="Auto, Auto, Auto" VerticalAlignment="Top">
+
+            <!-- Компактная верхняя панель: подсказка по перетаскиванию, статус заявок мастеру и срочная дорезка -->
+            <Border Grid.Row="0" Background="#1E1E1E" CornerRadius="8" Padding="14,12" Margin="0,0,0,12">
+                <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="*, Auto, Auto">
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="План резки" FontSize="18" FontWeight="Bold" Foreground="#00E5FF"/>
+                            <TextBlock Text="Перетаскивайте плитки справа прямо на нужный день в календаре. Ctrl+клик на дне — выделить несколько и удалить ПКМ. ПКМ по плитке справа — «Вырезано без УП»."
+                                       Foreground="Gray" FontSize="12" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="🔄 Обновить ведомости"
+                                Click="OnRefreshBomsClick"
+                                Background="#263238" Foreground="#80DEEA"
+                                FontSize="12" Padding="10,6" Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                ToolTip.Tip="Проверить отслеживаемые папки ведомостей и обновить только новые/изменённые файлы (безопасно при отключённых дисках)"/>
+                        <Border Grid.Column="2" Background="#3A2E00" CornerRadius="4" Padding="8,5" Margin="10,0,0,0"
+                                VerticalAlignment="Center" IsVisible="{Binding HasPendingManualCuts}">
+                            <TextBlock Text="{Binding PendingManualCutText}" Foreground="#FFD54F" FontSize="11"/>
+                        </Border>
+                    </Grid>
+
+                    <TextBlock Text="{Binding ManualCutStatusText}" Foreground="#80DEEA" FontSize="12"
+                               TextWrapping="Wrap" IsVisible="{Binding HasManualCutStatus}"/>
+
+                    <!-- Срочная дорезка / Брак: находим уже существующую деталь по названию/чертежу,
+                         указываем сколько штук — время резки считается по заводской базе АДЖАН
+                         (марка стали + толщина этой детали уже известны из ведомости), но остаётся
+                         РЕДАКТИРУЕМЫМ предложением, а не жёстко зафиксированным числом — реальная
+                         скорость на станке всегда чуть отличается от справочной. -->
+                    <StackPanel Spacing="6">
+                        <CheckBox IsChecked="{Binding IsUrgent}" Content="Срочная дорезка / Брак с производства" Foreground="#FF5252" FontWeight="Bold"/>
+
+                        <StackPanel Spacing="8" IsVisible="{Binding ShowUrgentForm}" Margin="0,4,0,0">
+                            <TextBox Text="{Binding ReworkReason}" Watermark="Причина дорезки (напр. косяк на гибочнике, дорезать 4 шт) — обязательно"
+                                     Classes.error="{Binding UrgentReasonMissing}"/>
+                            <TextBlock Text="Укажите причину — без неё дорезку не поставить." Foreground="#FF5252" FontSize="11"
+                                       IsVisible="{Binding UrgentReasonMissing}"/>
+
+                            <TextBox Text="{Binding UrgentSearchText}" Watermark="🔍 Название или номер чертежа детали..."/>
+
+                            <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto" IsVisible="{Binding !HasSelectedUrgentPart}">
+                                <ItemsControl ItemsSource="{Binding UrgentSearchResults}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="services:DetailSearchResult">
+                                            <Border Background="#2A2A2A" CornerRadius="5" Padding="8,5" Margin="0,0,0,4"
+                                                    Cursor="Hand" PointerPressed="OnUrgentPartPointerPressed" Tag="{Binding}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Title}" Foreground="White" FontSize="12" TextWrapping="Wrap"/>
+                                                    <TextBlock Text="{Binding OrderName}" Foreground="Gray" FontSize="10"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+
+                            <Border Background="#1A3A1A" CornerRadius="5" Padding="8" IsVisible="{Binding HasSelectedUrgentPart}">
+                                <StackPanel Spacing="6">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <TextBlock Grid.Column="0" Text="{Binding SelectedUrgentPartInfoText}" Foreground="#8BC34A" FontSize="12" TextWrapping="Wrap"/>
+                                        <Button Grid.Column="1" Content="✕" Padding="6,2" Click="OnUrgentPartClearClick"/>
+                                    </Grid>
+
+                                    <!-- Режим тока/газа ПДО не выбирает — он определяется толщиной листа
+                                         по заводскому правилу (2-8мм/80А, 10-16мм/130А, толще/260А)
+                                         автоматически (PlanViewModel.PreferredAmpModeForThickness);
+                                         какой режим взяли — видно из текста расчёта ниже. -->
+                                    <StackPanel Width="130">
+                                        <TextBlock Text="Кол-во, шт" Foreground="Gray" FontSize="11"/>
+                                        <NumericUpDown Value="{Binding UrgentQuantity}" Minimum="1" Maximum="9999" FormatString="0"/>
+                                    </StackPanel>
+
+                                    <TextBlock Text="{Binding UrgentEstimateText}" Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
+
+                                    <StackPanel Width="140">
+                                        <TextBlock Text="Итоговое время, ч" Foreground="Gray" FontSize="11"/>
+                                        <NumericUpDown Value="{Binding UrgentManualHours}" Minimum="0" Increment="0.1" FormatString="0.##"/>
+                                    </StackPanel>
+
+                                    <TextBlock Text="{Binding UrgentValidationError}" Foreground="#FF5252" FontSize="11" TextWrapping="Wrap"
+                                               IsVisible="{Binding HasUrgentValidationError}"/>
+
+                                    <Button Content="➕ Добавить дорезку в план" Click="OnAddUrgentRecutClick"
+                                            Background="#FF5252" Foreground="White" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="8,6"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ВИЗУАЛЬНЫЙ КАЛЕНДАРЬ-ТАЙМЛАЙН: колонка на день, часовая сетка 08:00–22:00,
+                 плитки заданий можно свободно перетаскивать (порядок резки), тянуть за нижний
+                 край (сжать/растянуть длительность) и бросать сюда новые плитки из правой панели.
+                 Окно дат листается кнопками — НЕ жёстко привязано к "сегодня", чтобы можно было
+                 вернуться назад, если ПДО не успел вовремя перенести задание на прошедший день. -->
+            <Border Grid.Row="1" Background="#1E1E1E" CornerRadius="8" Padding="10" Margin="0,0,0,15">
+                <DockPanel>
+                    <Grid DockPanel.Dock="Top" ColumnDefinitions="*, Auto" Margin="0,0,0,8">
+                        <TextBlock Grid.Column="0" FontSize="14" FontWeight="Bold" Foreground="Gray" VerticalAlignment="Center"
+                                   Text="Календарь резки — перетащите плитку справа на день; тяните плитку на календаре, чтобы поменять порядок или сжать/растянуть"
+                                   TextWrapping="Wrap"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <Button Content="← Все дни" Click="OnExitSingleDayClick" Padding="8,4"
+                                    IsVisible="{Binding IsSingleDayMode}" Background="#37474F" Foreground="White"/>
+                            <Button Content="🔍 1 день" Click="OnOpenSingleDayClick" Padding="8,4"
+                                    IsVisible="{Binding IsMultiDayMode}" Background="#263238" Foreground="#80DEEA"
+                                    ToolTip.Tip="Открыть один день горизонтально (как монтажный таймлайн) с зумом Ctrl/Shift + колесо"/>
+                            <Button Content="← Раньше" Click="OnTimelineBackClick" Padding="8,4"/>
+                            <Button Content="Сегодня" Click="OnTimelineTodayClick" Padding="8,4" Background="#00E5FF" Foreground="Black"/>
+                            <Button Content="Позже →" Click="OnTimelineForwardClick" Padding="8,4"/>
+                            <TextBlock Text="{Binding TimelineRangeText}" Foreground="Gray" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Горизонтальный NLE-режим одного дня (Ctrl/Shift + колесо для масштаба) -->
+                    <Border IsVisible="{Binding IsSingleDayMode}">
+                        <views:HorizontalDayTimelineView DataContext="{Binding FocusedDayColumn}"/>
+                    </Border>
+
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Height="800"
+                                  IsVisible="{Binding IsMultiDayMode}">
+                        <ItemsControl ItemsSource="{Binding TimelineDays}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DayColumnViewModel">
+                                    <views:DayColumnView DataContext="{Binding}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- ИЕРАРХИЧЕСКОЕ ДЕРЕВО ПЛАНА (Дата -> Заказ -> Изделие -> Узел). Фиксированная
+                 высота + собственный скролл у TreeView, чтобы длинный план не растягивал
+                 страницу до бесконечности — вниз можно долистать через общий скролл вкладки. -->
+            <Border Grid.Row="2" Height="420" Background="#1E1E1E" CornerRadius="8" Padding="10">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" FontSize="14" FontWeight="Bold" Foreground="Gray" Margin="0,0,0,10"
+                               Text="Сформированный план по датам и заказам (ПКМ на узле — растянуть/сжать по дням)"/>
+
+                    <TreeView ItemsSource="{Binding PlanTree}">
+                        <TreeView.ItemTemplate>
+                            <TreeDataTemplate DataType="models:PlanTreeNode" ItemsSource="{Binding Children}">
+                                <TextBlock Text="{Binding Title}" FontSize="14" Margin="2">
+                                    <!-- Пункты меню безопасны и на не-Unit узлах: TaskId там 0,
+                                         а обработчики во ViewModel просто ничего не делают при TaskId <= 0. -->
+                                    <TextBlock.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="➕ Резать также на следующий день (поровну)" Click="OnAddDayClick"/>
+                                            <MenuItem Header="➖ Убрать последний день из разбивки" Click="OnRemoveDayClick"/>
+                                            <MenuItem Header="✂ Вырезано без УП (на согласование мастеру)" Click="OnRequestManualCutTreeClick"/>
+                                        </ContextMenu>
+                                    </TextBlock.ContextMenu>
+                                </TextBlock>
+                            </TreeDataTemplate>
+                        </TreeView.ItemTemplate>
+                    </TreeView>
+                </DockPanel>
+            </Border>
+
+        </Grid>
+
+        <!-- Ползунок изменения ширины между календарём и правой панелью заказов -->
+        <GridSplitter Grid.Column="1" Background="#252525" ResizeDirection="Columns" CornerRadius="3"/>
+
+        <!-- ================= ПРАВАЯ ПАНЕЛЬ: нераспределённые Заказ/Изделие/Узел плитками =================
+             Плоский виртуализированный ListBox (VirtualizingStackPanel): в памяти создаются только ~20
+             видимых карточек в окне прокрутки вместо тысяч вложенных контролов, поэтому переход на вкладку,
+             прокрутка, фильтрация поиском и разворачивание ведомостей работают мгновенно. -->
+        <Border Grid.Column="2" VerticalAlignment="Top" Height="920" MinWidth="340" Background="#1E1E1E" CornerRadius="8" Padding="12">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" FontSize="14" FontWeight="Bold" Foreground="Gray" Margin="0,0,0,8"
+                           Text="Не запланировано — перетащите плитку на день в календаре"/>
+
+                <TextBox DockPanel.Dock="Top" Text="{Binding PoolSearchText}" Watermark="🔍 Поиск по заказу/изделию/узлу/детали..."
+                         Margin="0,0,0,6"/>
+
+                <CheckBox DockPanel.Dock="Top" IsChecked="{Binding ShowDetailsInPool}"
+                          Content="Показывать отдельные детали (можно перетащить на день)"
+                          Foreground="#B0BEC5" FontSize="11.5" Margin="0,0,0,8"/>
+
+                <!-- Недорезанные остатки — сверху над списком заказов (отдельный компактный блок до 180px со своим скроллом) -->
+                <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,10" IsVisible="{Binding HasLeftovers}">
+                    <TextBlock Text="⚠ Недорезано — перетащите, чтобы дорезать на другой день" Foreground="#FF5252"
+                               FontSize="12" FontWeight="Bold" TextWrapping="Wrap"/>
+                    <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl ItemsSource="{Binding PoolLeftovers}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PlanPoolLeftoverItem">
+                                    <Border Background="#5A1616" CornerRadius="5" Padding="8,5" Margin="0,0,0,4"
+                                            Tag="{Binding}"
+                                            PointerPressed="OnPoolTilePointerPressed"
+                                            PointerMoved="OnPoolTilePointerMoved"
+                                            PointerReleased="OnPoolTilePointerReleased"
+                                            Cursor="Hand">
+                                        <TextBlock Text="{Binding Title}" Foreground="#FF8A80" FontSize="12" TextWrapping="Wrap"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+
+                <!-- Виртуализированный плоский список Папка -> Ведомость -> Сборочная единица -->
+                <ListBox Classes="PoolVirtualList"
+                         ItemsSource="{Binding FlatPoolNodes}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.DataTemplates>
+
+                        <!-- 1. Заголовок Папки (Заказа) -->
+                        <DataTemplate DataType="vm:PlanPoolOrderGroup">
+                            <ToggleButton IsChecked="{Binding IsExpanded}" HorizontalAlignment="Stretch"
+                                          HorizontalContentAlignment="Left" Background="#2A2A2A"
+                                          Padding="8,6" Margin="0,4,0,2">
+                                <Grid ColumnDefinitions="Auto, *">
+                                    <TextBlock Grid.Column="0" Text="{Binding ChevronText}" Foreground="#00E5FF"
+                                               FontWeight="Bold" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Title}" FontWeight="Bold" Foreground="#00E5FF"
+                                               TextWrapping="Wrap" FontSize="13"/>
+                                </Grid>
+                            </ToggleButton>
+                        </DataTemplate>
+
+                        <!-- 2. Заголовок Ведомости (кнопка разворота + перетаскивание всей ведомости) -->
+                        <DataTemplate DataType="vm:PlanPoolProductGroup">
+                            <Grid ColumnDefinitions="Auto, *" Margin="8,2,0,3">
+                                <ToggleButton Grid.Column="0" IsChecked="{Binding IsExpanded}"
+                                              Padding="6,4" Margin="0,0,4,0" Background="#3A2A08"
+                                              Content="{Binding ChevronText}" FontSize="11"/>
+                                <Border Grid.Column="1" Background="#5A3D00" CornerRadius="5" Padding="8,5"
+                                        Tag="{Binding}"
+                                        PointerPressed="OnPoolTilePointerPressed"
+                                        PointerMoved="OnPoolTilePointerMoved"
+                                        PointerReleased="OnPoolTilePointerReleased"
+                                        Cursor="Hand"
+                                        ToolTip.Tip="Клик по ▸ слева развернёт сборочные единицы; перетащите плитку на день, чтобы поставить ведомость">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <TextBlock Grid.Column="0" Text="{Binding Title}" Foreground="#FFC107"
+                                                   FontStyle="Italic" FontSize="12" TextWrapping="Wrap"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding TimeBadgeText}" Foreground="#FFE082"
+                                                   FontSize="11" FontWeight="SemiBold" Margin="6,0,0,0"
+                                                   VerticalAlignment="Center" IsVisible="{Binding HasTimeBadge}"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </DataTemplate>
+
+                        <!-- 3. Плитка Сборочной единицы (раскрывается по листам + перетаскивает саму сборку / оставшиеся листы) -->
+                        <DataTemplate DataType="vm:PlanPoolUnitItem">
+                            <Grid ColumnDefinitions="Auto, *" Margin="18,1,0,3">
+                                <ToggleButton Grid.Column="0" IsChecked="{Binding IsExpanded}"
+                                              IsVisible="{Binding HasSheets}"
+                                              Padding="5,4" Margin="0,0,4,0" Background="#083340"
+                                              Foreground="#80DEEA"
+                                              Content="{Binding ChevronText}" FontSize="11"/>
+                                <Border Grid.Column="1" Background="#0D4F63" CornerRadius="5" Padding="8,5"
+                                        Tag="{Binding}"
+                                        PointerPressed="OnPoolTilePointerPressed"
+                                        PointerMoved="OnPoolTilePointerMoved"
+                                        PointerReleased="OnPoolTilePointerReleased"
+                                        Cursor="Hand"
+                                        ToolTip.Tip="Клик развернёт листы по толщинам; перетащите на день; ПКМ — «Вырезано без УП»">
+                                    <Border.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="Вырезано без УП (отправить мастеру)" Click="OnRequestManualCutUnitClick"/>
+                                        </ContextMenu>
+                                    </Border.ContextMenu>
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <TextBlock Grid.Column="0" Text="{Binding Title}" Foreground="White"
+                                                   FontSize="12" TextWrapping="Wrap"/>
+                                        <Border Grid.Column="1" Background="#083340" CornerRadius="4"
+                                                Padding="5,2" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                IsVisible="{Binding HasTimeBadge}">
+                                            <TextBlock Text="{Binding TimeBadgeText}" Foreground="#80DEEA"
+                                                       FontSize="11" FontWeight="SemiBold"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </DataTemplate>
+
+                        <!-- 4. Плитка отдельного Листа (толщина + марка стали) внутри сборочной единицы -->
+                        <DataTemplate DataType="vm:PlanPoolSheetItem">
+                            <Border Background="#1B4D3E" BorderBrush="#2E7D32" BorderThickness="1"
+                                    CornerRadius="5" Padding="7,4"
+                                    Margin="36,1,0,2" Tag="{Binding}"
+                                    PointerPressed="OnPoolTilePointerPressed"
+                                    PointerMoved="OnPoolTilePointerMoved"
+                                    PointerReleased="OnPoolTilePointerReleased"
+                                    Cursor="Hand"
+                                    ToolTip.Tip="Перетащите на день; ПКМ — «Вырезано без УП»">
+                                <Border.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Вырезано без УП (отправить мастеру)" Click="OnRequestManualCutSheetClick"/>
+                                    </ContextMenu>
+                                </Border.ContextMenu>
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <TextBlock Grid.Column="0" Text="{Binding Title}" Foreground="#E8F5E9"
+                                               FontSize="11" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="1" Background="#103328" CornerRadius="4"
+                                            Padding="4,1" Margin="6,0,0,0" VerticalAlignment="Center"
+                                            IsVisible="{Binding HasTimeBadge}">
+                                        <TextBlock Text="{Binding TimeBadgeText}" Foreground="#A5D6A7"
+                                                   FontSize="10" FontWeight="SemiBold"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+
+                        <!-- 5. Плитка отдельной Детали (показывается по галочке «Показывать отдельные детали» или поиску) -->
+                        <DataTemplate DataType="vm:PlanPoolDetailItem">
+                            <Border Background="#252A33" BorderBrush="#394352" BorderThickness="1"
+                                    CornerRadius="4" Padding="7,4"
+                                    Margin="52,1,0,2" Tag="{Binding}"
+                                    PointerPressed="OnPoolTilePointerPressed"
+                                    PointerMoved="OnPoolTilePointerMoved"
+                                    PointerReleased="OnPoolTilePointerReleased"
+                                    Cursor="Hand"
+                                    ToolTip.Tip="Перетащите эту деталь прямо на нужный день в плане">
+                                <TextBlock Text="{Binding Title}" Foreground="#CFD8DC"
+                                           FontSize="10.5" TextWrapping="Wrap"/>
+                            </Border>
+                        </DataTemplate>
+
+                    </ListBox.DataTemplates>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+    </Grid>
+    </ScrollViewer>
+</UserControl>

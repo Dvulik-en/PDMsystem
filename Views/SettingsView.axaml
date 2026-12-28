@@ -1,0 +1,219 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BKMsystem.ViewModels"
+             x:Class="BKMsystem.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+	<ScrollViewer>
+		<StackPanel Margin="20" Spacing="15" MaxWidth="740" HorizontalAlignment="Left">
+			<TextBlock Text="Настройки и Импорт Данных" FontSize="20" FontWeight="Bold" />
+
+			<Border Padding="15" Background="#2D2D2D" CornerRadius="8">
+				<StackPanel Spacing="10">
+					<TextBlock Text="Загрузка ведомостей в базу данных" FontSize="16" FontWeight="SemiBold" />
+					<TextBlock Text="Выберите папку с XLSX/XLSM ведомостями для парсинга по иерархии: Папка → Ведомость → Сборочная единица (1-й уровень). Процесс продолжается в фоне даже при переключении вкладок."
+							   TextWrapping="Wrap" Foreground="Gray" />
+
+					<StackPanel Orientation="Horizontal" Spacing="10">
+						<Button x:Name="ParseFolderButton"
+								Content="Парсить ведомости из папки"
+								Click="OnParseFolderClicked"
+								IsEnabled="{Binding Jobs.IsNotBomParseRunning}"
+								Padding="10,6" />
+						<Button x:Name="ClearDbButton"
+								Content="🗑 Очистить рабочие данные БД"
+								Click="OnClearDbClicked"
+								Background="#5A2020"
+								Foreground="White"
+								Padding="10,6" />
+					</StackPanel>
+
+					<ProgressBar Name="ParseProgressBar"
+								 IsVisible="{Binding Jobs.IsBomParseRunning}"
+								 Value="{Binding Jobs.BomParseProgress}"
+								 Minimum="0" Maximum="100"
+								 Height="15" />
+					<TextBlock Name="StatusTextBlock"
+							   Text="{Binding Jobs.BomParseStatusText}"
+							   Foreground="LightGreen" TextWrapping="Wrap" />
+				</StackPanel>
+			</Border>
+
+			<!-- Локальная база DXF в PostgreSQL (ускоренный поиск + инкрементальная догрузка новых) -->
+			<Border Padding="15" Background="#2D2D2D" CornerRadius="8">
+				<StackPanel Spacing="10">
+					<TextBlock Text="База DXF в PostgreSQL (ускоренный поиск чертежей)" FontSize="16" FontWeight="SemiBold" Foreground="#00E5FF"/>
+					<TextBlock Text="Однократно проиндексируйте папку с DXF в базу. При повторной синхронизации загружаются только новые файлы или файлы с более новой датой изменения. Процесс не прерывается при переходе между вкладками."
+							   TextWrapping="Wrap" Foreground="Gray" FontSize="12"/>
+					<TextBlock x:Name="DxfStatsText" Text="{Binding Jobs.DxfStatsText}" Foreground="#E0E0E0" FontSize="12"/>
+
+					<Grid ColumnDefinitions="*,Auto">
+						<TextBox x:Name="DxfSourcePathBox" Grid.Column="0"
+								 Text="{Binding DxfSourceFolder}"
+								 Watermark="Корневая папка базы DXF (напр. Y:\)"/>
+						<Button Grid.Column="1" Content="📁 Выбрать папку" Click="OnPickDxfSourceFolderClicked"
+								Margin="8,0,0,0" Padding="10,6"/>
+					</Grid>
+
+					<CheckBox x:Name="RemoveDeletedDxfCheck"
+							  Content="Удалять из базы записи, если файлы удалены из этой папки"
+							  IsChecked="{Binding RemoveDeletedDxf}"
+							  FontSize="12" Foreground="#CCCCCC"/>
+
+					<WrapPanel Orientation="Horizontal">
+						<Button x:Name="SyncDxfButton" Content="🔄 Синхронизировать базу DXF"
+								Click="OnSyncDxfClicked" Background="#00838F" Foreground="White"
+								IsEnabled="{Binding Jobs.IsNotDxfSyncRunning}"
+								FontWeight="SemiBold" Padding="12,6" Margin="0,0,8,6"/>
+						<Button x:Name="AddNewDxfFolderButton" Content="➕ Догрузить папку новых DXF"
+								Click="OnAddNewDxfFolderClicked" Background="#2E7D32" Foreground="White"
+								IsEnabled="{Binding Jobs.IsNotDxfSyncRunning}"
+								Padding="12,6" Margin="0,0,8,6"/>
+						<Button x:Name="CancelDxfSyncButton" Content="⏹ Отмена"
+								Click="OnCancelDxfSyncClicked"
+								IsVisible="{Binding Jobs.IsDxfSyncRunning}"
+								Background="#555" Foreground="White" Padding="10,6" Margin="0,0,8,6"/>
+						<Button x:Name="ClearDxfDbButton" Content="🗑 Очистить базу DXF"
+								Click="OnClearDxfDbClicked" Background="#5A2020" Foreground="White"
+								IsEnabled="{Binding Jobs.IsNotDxfClearing}"
+								Padding="10,6" Margin="0,0,0,6"/>
+					</WrapPanel>
+
+					<ProgressBar x:Name="DxfProgressBar"
+								 IsVisible="{Binding Jobs.IsDxfSyncRunning}"
+								 Value="{Binding Jobs.DxfSyncProgress}"
+								 Minimum="0" Maximum="100" Height="14"/>
+					<TextBlock x:Name="DxfStatusText"
+							   Text="{Binding Jobs.DxfSyncStatusText}"
+							   Foreground="LightGreen" TextWrapping="Wrap" FontSize="12"/>
+				</StackPanel>
+			</Border>
+
+			<!-- Слоты нумерации УП SL01..SL15 -->
+			<Border Padding="15" Background="#2D2D2D" CornerRadius="8">
+				<StackPanel Spacing="8">
+					<TextBlock Text="Слоты нумерации УП (SL01..SL15 по толщинам)" FontSize="16" FontWeight="SemiBold"/>
+					<TextBlock x:Name="SlotsInfoText" Text="{Binding SlotsInfoText}" Foreground="#CCCCCC" TextWrapping="Wrap" FontSize="12"/>
+					<StackPanel Orientation="Horizontal" Spacing="10">
+						<Button Content="🔄 Обновить слоты" Click="OnRefreshSlotsClicked" Padding="10,6"/>
+						<Button Content="↺ Сбросить все слоты на SL01" Click="OnResetSlotsClicked"
+								Background="#455A64" Foreground="White" Padding="10,6"/>
+					</StackPanel>
+				</StackPanel>
+			</Border>
+
+			<!-- Резервное копирование PostgreSQL и ротация старых записей -->
+			<Border Padding="15" Background="#2D2D2D" CornerRadius="8">
+				<StackPanel Spacing="10">
+					<TextBlock Text="Резервное копирование и обслуживание БД" FontSize="16" FontWeight="SemiBold" Foreground="#00E5FF"/>
+					<TextBlock Text="Ежедневно автоматически создаёт сжатый архив PostgreSQL (pg_dump) и удаляет уведомления / записи журнала старше 90 дней."
+							   TextWrapping="Wrap" Foreground="Gray" FontSize="12"/>
+					<TextBlock Text="{Binding Jobs.BackupLastSummary}" Foreground="#E0E0E0" FontSize="12"/>
+					<TextBlock Text="{Binding PgDumpInfoText}" Foreground="#90A4AE" FontSize="11" TextWrapping="Wrap"/>
+
+					<Grid ColumnDefinitions="*,Auto">
+						<TextBox Grid.Column="0" Text="{Binding BackupFolder}" Watermark="Папка для хранения архивов .dump"/>
+						<Button Grid.Column="1" Content="📁 Папка бэкапов" Click="OnPickBackupFolderClicked"
+								Margin="8,0,0,0" Padding="10,6"/>
+					</Grid>
+
+					<CheckBox Content="Автоматически создавать резервную копию раз в день (хранить архивы 30 дней)"
+							  IsChecked="{Binding AutoBackupEnabled}" FontSize="12" Foreground="#CCCCCC"/>
+
+					<WrapPanel Orientation="Horizontal">
+						<Button Content="💾 Создать бэкап сейчас" Click="OnRunBackupClicked"
+								IsEnabled="{Binding Jobs.IsNotBackupRunning}"
+								Background="#2E7D32" Foreground="White" FontWeight="SemiBold"
+								Padding="12,6" Margin="0,0,8,6"/>
+						<Button Content="🧹 Очистить записи старше 90 дней" Click="OnRunRetentionCleanupClicked"
+								IsEnabled="{Binding Jobs.IsNotBackupRunning}"
+								Background="#455A64" Foreground="White"
+								Padding="12,6" Margin="0,0,0,6"/>
+					</WrapPanel>
+
+					<ProgressBar IsIndeterminate="True" IsVisible="{Binding Jobs.IsBackupRunning}" Height="10"/>
+					<TextBlock Text="{Binding Jobs.BackupStatusText}" Foreground="LightGreen" TextWrapping="Wrap" FontSize="12"/>
+				</StackPanel>
+			</Border>
+
+			<!-- Подключение к серверу (ручное отключение / переподключение) -->
+			<Border Padding="15" Background="#2D2D2D" CornerRadius="8">
+				<StackPanel Spacing="10">
+					<TextBlock Text="Подключение к серверу" FontSize="16" FontWeight="SemiBold"/>
+					<TextBlock x:Name="ConnectionStatusText" Text="Подключение активно." Foreground="#CCCCCC" FontSize="12" TextWrapping="Wrap"/>
+					<WrapPanel Orientation="Horizontal">
+						<Button x:Name="DisconnectButton" Content="🔌 Отключиться от сервера"
+								Click="OnDisconnectClicked" Background="#455A64" Foreground="White"
+								Padding="12,6" Margin="0,0,8,0"/>
+						<Button x:Name="ReconnectButton" Content="🔄 Подключиться к серверу"
+								Click="OnReconnectClicked" Background="#00838F" Foreground="White"
+								Padding="12,6" IsVisible="False"/>
+					</WrapPanel>
+				</StackPanel>
+			</Border>
+
+			<!-- Блок администратора: обновления программы, плановое отключение сервера и заявки на регистрацию -->
+			<Border x:Name="AdminPanel" Padding="15" Background="#2D2D2D" CornerRadius="8" IsVisible="False">
+				<StackPanel Spacing="10">
+					<TextBlock Text="Обновления программы (без переустановки у пользователей)" FontSize="16" FontWeight="SemiBold"
+							   Foreground="#80CBC4"/>
+					<StackPanel Orientation="Horizontal" Spacing="14">
+						<TextBlock Text="{Binding CurrentVersionText}" FontSize="12" Foreground="#CFD6DF"/>
+						<TextBlock Text="{Binding LatestVersionText}" FontSize="12" Foreground="#98A2B3"/>
+					</StackPanel>
+					<Grid ColumnDefinitions="120, *">
+						<TextBox Grid.Column="0" Text="{Binding NewVersionInput}" Watermark="1.0.2" Margin="0,0,8,0"/>
+						<TextBox Grid.Column="1" Text="{Binding ReleaseNotesInput}" Watermark="Описание изменений (увидят все пользователи)..."/>
+					</Grid>
+					<WrapPanel Orientation="Horizontal">
+						<Button Content="Опубликовать патч (текущая папка)"
+								Click="OnPublishCurrentPatchClick"
+								IsEnabled="{Binding IsNotPublishing}"
+								Background="#2E5A44" Foreground="White" FontWeight="SemiBold"
+								Padding="12,6" Margin="0,0,8,6"/>
+						<Button Content="Загрузить из .zip файла"
+								Click="OnPublishZipClick"
+								IsEnabled="{Binding IsNotPublishing}"
+								Background="#37474F" Foreground="White"
+								Padding="12,6" Margin="0,0,8,6"/>
+						<Button Content="Проверить"
+								Click="OnCheckUpdatesClick"
+								Background="#2A2F37" Foreground="White"
+								Padding="10,6" Margin="0,0,0,6"/>
+					</WrapPanel>
+					<TextBlock Text="{Binding UpdateStatusText}" Foreground="#A5D6A7" FontSize="12" TextWrapping="Wrap"
+							   IsVisible="{Binding UpdateStatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+					<Separator Background="#404040" Margin="0,6"/>
+
+					<TextBlock Text="Плановое отключение сервера (Admin)" FontSize="16" FontWeight="SemiBold"
+							   Foreground="#FFB300"/>
+					<TextBlock Text="Разошлёт всем пользователям уведомление о скором отключении. После этого надпись «Сервер недоступен» на клиентах не появится."
+							   TextWrapping="Wrap" Foreground="Gray" FontSize="12"/>
+					<TextBox x:Name="ShutdownNoteBox" Watermark="Комментарий / время (напр. перезагрузка через 5 минут)"/>
+					<WrapPanel Orientation="Horizontal">
+						<Button x:Name="AnnounceShutdownButton" Content="⚠ Предупредить всех об отключении"
+								Click="OnAnnounceShutdownClicked" Background="#8D4E00" Foreground="White"
+								FontWeight="SemiBold" Padding="12,6" Margin="0,0,8,6"/>
+						<Button x:Name="EndShutdownButton" Content="✅ Снять режим обслуживания"
+								Click="OnEndShutdownClicked" Background="#2E7D32" Foreground="White"
+								Padding="12,6" Margin="0,0,0,6"/>
+					</WrapPanel>
+					<TextBlock x:Name="ShutdownStatusText" Foreground="#FFE082" FontSize="12" TextWrapping="Wrap"/>
+
+					<Separator Background="#404040" Margin="0,6"/>
+
+					<TextBlock Text="Заявки на регистрацию (назначение ролей)" FontSize="16" FontWeight="SemiBold"
+							   Foreground="#00E5FF" />
+					<TextBlock Text="Новый пользователь не сможет войти, пока вы не назначите ему роль."
+							   TextWrapping="Wrap" Foreground="Gray" FontSize="12" />
+
+					<StackPanel x:Name="PendingUsersList" Spacing="8" />
+					<TextBlock x:Name="NoPendingText" Text="Новых заявок нет." Foreground="Gray" FontStyle="Italic" />
+
+					<Button Content="🔄 Обновить список" Click="OnRefreshPendingClicked"
+							Padding="10,6" HorizontalAlignment="Left" />
+				</StackPanel>
+			</Border>
+		</StackPanel>
+	</ScrollViewer>
+</UserControl>

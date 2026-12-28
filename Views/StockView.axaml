@@ -1,0 +1,326 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BKMsystem.ViewModels"
+             xmlns:models="using:BKMsystem.Models"
+             xmlns:views="using:BKMsystem.Views"
+             x:Class="BKMsystem.Views.StockView"
+             x:DataType="vm:StockViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="RadioButton.ToolBtn">
+            <Setter Property="Background" Value="#252B33"/>
+            <Setter Property="Foreground" Value="#D0D7E2"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+        </Style>
+        <Style Selector="RadioButton.CadIconBtn">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="BtnBg" Width="40" Height="40" CornerRadius="8"
+                            Background="#1B1F26" BorderBrush="#2D333E" BorderThickness="1">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          Content="{TemplateBinding Content}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="RadioButton.CadIconBtn:pointerover /template/ Border#BtnBg">
+            <Setter Property="Background" Value="#252B36"/>
+            <Setter Property="BorderBrush" Value="#465264"/>
+        </Style>
+        <Style Selector="RadioButton.CadIconBtn:checked /template/ Border#BtnBg">
+            <Setter Property="Background" Value="#1B324D"/>
+            <Setter Property="BorderBrush" Value="#3B82F6"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid ColumnDefinitions="*, 10, 390" Margin="8">
+
+        <!-- ================= ЛЕВАЯ ЧАСТЬ: ПРОСТОЙ КОНСТРУКТОР ДЕЛОВОГО ОСТАТКА ================= -->
+        <Grid Grid.Column="0" RowDefinitions="Auto, *, Auto">
+
+            <!-- Панель инструментов рисования (понятная человеку без опыта CAD) -->
+            <Border Grid.Row="0" Background="#1E1E1E" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+                <StackPanel Spacing="10">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Конструктор делового остатка (без CAD-навыков)" FontSize="17" FontWeight="Bold" Foreground="#00E5FF"/>
+                            <TextBlock Text="Нажмите на зелёную точку «+», ведите линию в нужную сторону и просто наберите длину в мм на клавиатуре + Enter. Клик по любому размеру «1200 мм ✎» меняет его."
+                                       Foreground="#9EA7B3" FontSize="11" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <Button Content="❓ Инструкция" Click="OnToggleGuideClick"
+                                    Background="#252B33" Foreground="#CFD6DF" Padding="10,6"/>
+                            <Button Content="📄 Новый чистый лист" Click="OnNewCleanCardClick"
+                                    Background="#2D3748" Foreground="White" Padding="10,6"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Мини-инструкция для пользователя без опыта CAD -->
+                    <Border x:Name="GuidePanel" IsVisible="False"
+                            Background="#15191F" BorderBrush="#2E3642" BorderThickness="1"
+                            CornerRadius="8" Padding="12,10">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Как нарисовать деловой остаток за 15 секунд:" FontSize="12.5" FontWeight="SemiBold" Foreground="#E5E9F0"/>
+                            <TextBlock Text="1. Быстрый старт: вставьте «Быстрый прямоугольник» или «Шаблон Г-образный», либо кликните по пустому листу." FontSize="11.5" Foreground="#B0BEC5" TextWrapping="Wrap"/>
+                            <TextBlock Text="2. Продолжить линию: нажмите на зелёный кружок «+», потяните мышь в нужную сторону и просто введите длину в мм с клавиатуры + Enter." FontSize="11.5" Foreground="#B0BEC5" TextWrapping="Wrap"/>
+                            <TextBlock Text="3. Изменить размер: кликните по бейджу длины на любой стороне (напр. «1200 мм»), введите новое число + Enter." FontSize="11.5" Foreground="#B0BEC5" TextWrapping="Wrap"/>
+                            <TextBlock Text="4. Подправить форму: зажмите любой угол мышкой и перетащите его. ПКМ по стороне — добавить точку, сделать дугой или удалить сторону." FontSize="11.5" Foreground="#B0BEC5" TextWrapping="Wrap"/>
+                            <TextBlock Text="5. Завершить: соедините концы или нажмите «Замкнуть контур» — площадь и вес посчитаются сами. Затем нажмите «Сохранить остаток»." FontSize="11.5" Foreground="#B0BEC5" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Компактная строка шаблонов и действий (иконки инструментов перенесены влево от холста) -->
+                    <WrapPanel VerticalAlignment="Center">
+                        <Border Background="#161B22" CornerRadius="6" Padding="8,4" Margin="0,0,8,4">
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <TextBlock Text="Прямоуг.:" Foreground="#90CAF9" FontSize="12" VerticalAlignment="Center"/>
+                                <NumericUpDown Value="{Binding QuickRectWidth}" Minimum="50" Maximum="15000" Width="100" FormatString="0" Watermark="Ширина"/>
+                                <TextBlock Text="×" Foreground="Gray" VerticalAlignment="Center"/>
+                                <NumericUpDown Value="{Binding QuickRectHeight}" Minimum="50" Maximum="15000" Width="100" FormatString="0" Watermark="Высота"/>
+                                <Button Content="Вставить" Click="OnInsertRectangleClick" Background="#1565C0" Foreground="White" FontSize="11.5" Padding="9,4"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Content="Г-обр." Click="OnInsertLShapeClick"
+                                Background="#283593" Foreground="White" FontSize="11.5" Padding="9,5" Margin="0,0,5,4"/>
+                        <Button Content="П-обр." Click="OnInsertUShapeClick"
+                                Background="#283593" Foreground="White" FontSize="11.5" Padding="9,5" Margin="0,0,5,4"/>
+                        <Button Content="Т-обр." Click="OnInsertTShapeClick"
+                                Background="#283593" Foreground="White" FontSize="11.5" Padding="9,5" Margin="0,0,5,4"/>
+                        <Button Content="Со скосом" Click="OnInsertChamferedClick"
+                                Background="#283593" Foreground="White" FontSize="11.5" Padding="9,5" Margin="0,0,5,4"/>
+                        <Button Content="Полоса" Click="OnInsertStripClick"
+                                Background="#283593" Foreground="White" FontSize="11.5" Padding="9,5" Margin="0,0,8,4"/>
+
+                        <Button Content="🔗 Замкнуть" Click="OnAutoCloseClick"
+                                Background="#00695C" Foreground="White" FontSize="11.5" Padding="9,5" Margin="0,0,5,4"/>
+                        <Button Content="↩ Назад" Click="OnUndoClick"
+                                Background="#333333" Foreground="White" FontSize="11.5" Padding="9,5" Margin="0,0,5,4"/>
+                        <Button Content="↪ Повтор" Click="OnRedoClick"
+                                Background="#333333" Foreground="White" FontSize="11.5" Padding="9,5" Margin="0,0,5,4"/>
+                        <Button Content="🔍 В окно" Click="OnFitViewClick"
+                                Background="#333333" Foreground="White" FontSize="11.5" Padding="9,5" Margin="0,0,5,4"/>
+                        <Button Content="🗑 Очистить" Click="OnClearSketchClick"
+                                Background="#4A1C1C" Foreground="#FFCDD2" FontSize="11.5" Padding="9,5" Margin="0,0,0,4"/>
+                    </WrapPanel>
+
+                    <!-- Автоматически запоминаемые самые частые остатки со склада -->
+                    <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasFrequentPresets}">
+                        <TextBlock Text="Частые остатки:" Foreground="#98A2B3" FontSize="11.5" VerticalAlignment="Center"/>
+                        <ItemsControl ItemsSource="{Binding FrequentPresets}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:FrequentRemnantPreset">
+                                    <Button Content="{Binding Label}" Tag="{Binding}"
+                                            Click="OnLoadFrequentPresetClick"
+                                            Background="#232832" BorderBrush="#353D4A" BorderThickness="1"
+                                            Foreground="#D0D7E2" FontSize="11" Padding="8,3"
+                                            CornerRadius="6" Margin="0,0,5,0"
+                                            ToolTip.Tip="Загрузить этот часто встречающийся остаток на холст"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Вертикальная панель только с иконками инструментов слева + интерактивный холст -->
+            <Grid Grid.Row="1" ColumnDefinitions="Auto, *">
+                <Border Grid.Column="0" Background="#16191F" BorderBrush="#2A3644" BorderThickness="1"
+                        CornerRadius="8" Padding="6" Margin="0,0,8,0" VerticalAlignment="Stretch">
+                    <StackPanel Spacing="6" VerticalAlignment="Top">
+                        <RadioButton x:Name="ToolLineRadio" Classes="CadIconBtn" GroupName="CadToolGroup" IsChecked="True"
+                                     Click="OnCadToolChanged"
+                                     ToolTip.Tip="Линия: кликните точку → тяните или введите длину (Tab — угол, Enter — построить)">
+                            <Image Source="/Assets/cad_line.png" Width="22" Height="22"/>
+                        </RadioButton>
+
+                        <RadioButton x:Name="ToolArcRadio" Classes="CadIconBtn" GroupName="CadToolGroup"
+                                     Click="OnCadToolChanged"
+                                     ToolTip.Tip="Дуга: выберите 2 линии под 90° (скругление) или 2 параллельные линии">
+                            <Image Source="/Assets/cad_arc.png" Width="22" Height="22"/>
+                        </RadioButton>
+
+                        <RadioButton x:Name="ToolRectRadio" Classes="CadIconBtn" GroupName="CadToolGroup"
+                                     Click="OnCadToolChanged"
+                                     ToolTip.Tip="Прямоугольник: кликните первый угол, затем противоположный угол">
+                            <Image Source="/Assets/cad_rect.png" Width="22" Height="22"/>
+                        </RadioButton>
+
+                        <RadioButton x:Name="ToolCircleRadio" Classes="CadIconBtn" GroupName="CadToolGroup"
+                                     Click="OnCadToolChanged"
+                                     ToolTip.Tip="Круг: кликните центр → тяните диаметр или введите диаметр + Enter">
+                            <Image Source="/Assets/cad_circle.png" Width="22" Height="22"/>
+                        </RadioButton>
+
+                        <RadioButton x:Name="ToolEllipseRadio" Classes="CadIconBtn" GroupName="CadToolGroup"
+                                     Click="OnCadToolChanged"
+                                     ToolTip.Tip="Эллипс: 1) центр, 2) вертикальная ось, 3) горизонтальная ось">
+                            <Image Source="/Assets/cad_ellipse.png" Width="22" Height="22"/>
+                        </RadioButton>
+
+                        <Separator Background="#2B323D" Margin="2,4"/>
+
+                        <RadioButton x:Name="ToolSelectRadio" Classes="CadIconBtn" GroupName="CadToolGroup"
+                                     Click="OnCadToolChanged"
+                                     ToolTip.Tip="Правка: перетаскивание углов, редактирование размеров, ПКМ по линии">
+                            <Image Source="/Assets/cad_select.png" Width="22" Height="22"/>
+                        </RadioButton>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" BorderBrush="#2A3644" BorderThickness="1" CornerRadius="8" ClipToBounds="True" MinHeight="420">
+                    <Grid>
+                        <views:StockSketchControl x:Name="SketchCanvas"/>
+
+                        <!-- Живая подсказка активного инструмента сверху слева -->
+                        <Border VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,10,0,0"
+                                Background="#D9121820" BorderBrush="#2B3544" BorderThickness="1"
+                                CornerRadius="6" Padding="10,5" IsHitTestVisible="False">
+                            <TextBlock x:Name="ToolHintText"
+                                       Text="Линия: кликните точку → тяните или введите длину (Tab — угол, Enter — построить)"
+                                       Foreground="#CFD6DF" FontSize="11.5"/>
+                        </Border>
+
+                        <!-- Живая строка статуса геометрии поверх нижней кромки холста -->
+                        <Border VerticalAlignment="Bottom" HorizontalAlignment="Stretch"
+                                Background="#D9121820" Padding="12,7">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <TextBlock Grid.Column="0" Text="{Binding MetricsSummaryText}"
+                                           Foreground="{Binding MetricsSummaryColor}" FontSize="12" FontWeight="SemiBold"
+                                           VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                <TextBlock Grid.Column="1" Text="Колесо — масштаб · ПКМ — отмена / сдвиг листа"
+                                           Foreground="#78909C" FontSize="11" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Паспорт делового остатка + сохранение и выгрузка DXF -->
+            <Border Grid.Row="2" Background="#1E1E1E" CornerRadius="8" Padding="12" Margin="0,10,0,0">
+                <StackPanel Spacing="10">
+                    <Grid ColumnDefinitions="155, 10, 165, 10, 125, 10, 110, 10, *, 10, *">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Код / Номер бирки" Foreground="Gray" FontSize="11" Margin="0,0,0,3"/>
+                            <TextBox Text="{Binding Code}" Watermark="ДО-4-0001"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Марка стали" Foreground="Gray" FontSize="11" Margin="0,0,0,3"/>
+                            <ComboBox ItemsSource="{Binding CommonSteelGrades}"
+                                      SelectedItem="{Binding SteelGrade}"
+                                      HorizontalAlignment="Stretch"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Толщина (мм)" Foreground="Gray" FontSize="11" Margin="0,0,0,3"/>
+                            <NumericUpDown Value="{Binding ThicknessMm}" Minimum="0.5" Maximum="200" Increment="1" FormatString="0.##"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="6">
+                            <TextBlock Text="Кол-во, шт" Foreground="Gray" FontSize="11" Margin="0,0,0,3"/>
+                            <NumericUpDown Value="{Binding Quantity}" Minimum="1" Maximum="999" FormatString="0"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="8">
+                            <TextBlock Text="Стеллаж / Ячейка на складе" Foreground="Gray" FontSize="11" Margin="0,0,0,3"/>
+                            <TextBox Text="{Binding StorageLocation}" Watermark="напр. Кассета №3, ряд 2"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="10">
+                            <TextBlock Text="От какого заказа остался" Foreground="Gray" FontSize="11" Margin="0,0,0,3"/>
+                            <TextBox Text="{Binding SourceOrder}" Watermark="напр. ТС389"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*, 10, Auto, 8, Auto">
+                        <TextBox Grid.Column="0" Text="{Binding Comment}" Watermark="Примечание учетника (состояние листа, ржавчина, маркировка на металле и т.д.)"/>
+                        <Button Grid.Column="2" Content="📐 Выгрузить в DXF" Click="OnExportDxfClick"
+                                Background="#37474F" Foreground="#80DEEA" FontWeight="SemiBold" Padding="14,8"/>
+                        <Button Grid.Column="4" Content="{Binding SaveButtonText}" Click="OnSaveRemnantClick"
+                                Background="#00897B" Foreground="White" FontWeight="Bold" Padding="18,8"/>
+                    </Grid>
+
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="#80DEEA" FontSize="12"
+                               IsVisible="{Binding HasStatusMessage}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+
+        <!-- Разделитель колонок -->
+        <GridSplitter Grid.Column="1" Background="#252525" ResizeDirection="Columns" CornerRadius="3"/>
+
+        <!-- ================= ПРАВАЯ ЧАСТЬ: КАТАЛОГ ДЕЛОВЫХ ОСТАТКОВ НА СКЛАДЕ ================= -->
+        <Border Grid.Column="2" Background="#1E1E1E" CornerRadius="8" Padding="12" MinWidth="310">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,10">
+                    <TextBlock Text="Картотека деловых остатков" FontSize="16" FontWeight="Bold" Foreground="#00E5FF"/>
+                    <TextBlock Text="{Binding StockTotalsText}" Foreground="#A5D6A7" FontSize="12" FontWeight="SemiBold"/>
+
+                    <Grid ColumnDefinitions="*, 8, 135">
+                        <TextBox Grid.Column="0" Text="{Binding SearchText}" Watermark="🔍 Код, сталь, толщина, ячейка..."/>
+                        <ComboBox Grid.Column="2" ItemsSource="{Binding StatusFilterOptions}"
+                                  SelectedItem="{Binding SelectedStatusFilter}"
+                                  HorizontalAlignment="Stretch"/>
+                    </Grid>
+                </StackPanel>
+
+                <ListBox ItemsSource="{Binding FilteredRemnants}"
+                         SelectedItem="{Binding SelectedRemnant}"
+                         Background="Transparent" BorderThickness="0">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:StockRemnantItem">
+                            <Border Background="#262A30" CornerRadius="7" Padding="10,8" Margin="0,0,0,6"
+                                    BorderBrush="#353C45" BorderThickness="1">
+                                <StackPanel Spacing="5">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <TextBlock Grid.Column="0" Text="{Binding TitleText}" Foreground="White"
+                                                   FontWeight="Bold" FontSize="13" TextWrapping="Wrap"/>
+                                        <Border Grid.Column="1" Background="#1A2430" CornerRadius="4" Padding="6,2" Margin="6,0,0,0">
+                                            <TextBlock Text="{Binding Status}" Foreground="{Binding StatusColor}"
+                                                       FontSize="11" FontWeight="Bold"/>
+                                        </Border>
+                                    </Grid>
+
+                                    <TextBlock Text="{Binding DimensionsText}" Foreground="#80DEEA" FontSize="12"/>
+
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <TextBlock Grid.Column="0" Text="{Binding LocationBadgeText}" Foreground="#B0BEC5" FontSize="11"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding QuantityBadgeText}" Foreground="#FFD54F" FontWeight="Bold" FontSize="12"/>
+                                    </Grid>
+
+                                    <WrapPanel Margin="0,4,0,0">
+                                        <Button Content="✏ Открыть чертёж" Tag="{Binding}" Click="OnLoadRemnantCardClick"
+                                                FontSize="11" Padding="8,3" Margin="0,0,5,3" Background="#1565C0" Foreground="White"/>
+                                        <Button Content="📐 DXF" Tag="{Binding}" Click="OnExportCardDxfClick"
+                                                FontSize="11" Padding="8,3" Margin="0,0,5,3" Background="#37474F" Foreground="#80DEEA"/>
+                                        <Button Content="В резерв" Tag="{Binding}" Click="OnReserveRemnantClick"
+                                                FontSize="11" Padding="8,3" Margin="0,0,5,3"/>
+                                        <Button Content="Списать" Tag="{Binding}" Click="OnWriteOffRemnantClick"
+                                                FontSize="11" Padding="8,3" Margin="0,0,5,3"/>
+                                        <Button Content="🗑" Tag="{Binding}" Click="OnDeleteRemnantClick"
+                                                FontSize="11" Padding="7,3" Margin="0,0,0,3" Background="#4A1C1C" Foreground="#FFCDD2"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+    </Grid>
+</UserControl>

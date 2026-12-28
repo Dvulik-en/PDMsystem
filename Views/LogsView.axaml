@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BKMsystem.ViewModels"
+             xmlns:services="using:BKMsystem.Services"
+             x:Class="BKMsystem.Views.LogsView"
+             x:DataType="vm:LogsViewModel">
+
+    <Grid Margin="15" RowDefinitions="Auto,*,Auto">
+        <Border Grid.Row="0" Background="#1E1E1E" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="{Binding HeaderTitle}" FontSize="18" FontWeight="Bold"
+                           Foreground="#00E5FF" VerticalAlignment="Center" Margin="0,0,20,6"/>
+
+                <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,14,6"
+                            IsVisible="{Binding CanChooseRoleFilter}">
+                    <TextBlock Text="Роль:" Foreground="#AAAAAA" VerticalAlignment="Center"/>
+                    <ComboBox ItemsSource="{Binding RoleOptions}"
+                              SelectedItem="{Binding SelectedRoleOption}"
+                              MinWidth="150"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,14,6">
+                    <TextBlock Text="Период:" Foreground="#AAAAAA" VerticalAlignment="Center"/>
+                    <ComboBox ItemsSource="{Binding PeriodOptions}"
+                              SelectedItem="{Binding SelectedPeriodOption}"
+                              MinWidth="115"/>
+                </StackPanel>
+
+                <TextBox Text="{Binding SearchText}"
+                         Watermark="🔍 Поиск по действию, пользователю, заказу..."
+                         Width="280" Margin="0,0,12,6"/>
+
+                <Button Content="🔄 Обновить"
+                        Command="{Binding RefreshCommand}"
+                        Background="#333" Foreground="White"
+                        Padding="12,6" Margin="0,0,0,6"/>
+            </WrapPanel>
+        </Border>
+
+        <Border Grid.Row="1" Background="#1E1E1E" CornerRadius="8" Padding="8">
+            <DataGrid ItemsSource="{Binding Entries}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      GridLinesVisibility="Horizontal"
+                      HeadersVisibility="Column"
+                      Background="#161616"
+                      Foreground="White"
+                      BorderThickness="0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Время" Binding="{Binding TimeText}" Width="145"/>
+                    <DataGridTextColumn Header="Пользователь" Binding="{Binding UserFullName}" Width="170"/>
+                    <DataGridTextColumn Header="Роль" Binding="{Binding RoleDisplay}" Width="135"/>
+                    <DataGridTextColumn Header="Раздел" Binding="{Binding Category}" Width="120"/>
+                    <DataGridTextColumn Header="Действие" Binding="{Binding Action}" Width="210"/>
+                    <DataGridTextColumn Header="Подробности" Binding="{Binding Details}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <TextBlock Grid.Row="2" Text="{Binding StatusText}" Foreground="#8E8E93"
+                   Margin="2,8,0,0" FontSize="12"/>
+    </Grid>
+</UserControl>

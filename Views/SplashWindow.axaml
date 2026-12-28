@@ -1,0 +1,55 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BKMsystem.Views.SplashWindow"
+        Title="CutFlow MES — Загрузка"
+        Width="640" Height="360"
+        CanResize="False"
+        SystemDecorations="None"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F1419"
+        Icon="/Assets/app-logo-256.png">
+
+    <Border CornerRadius="12" ClipToBounds="True" BorderBrush="#263845" BorderThickness="1" Background="#0F1419">
+        <Grid>
+            <!-- Фоновое изображение -->
+            <Image Source="/Assets/splash.png" Stretch="UniformToFill" Opacity="0.6"/>
+
+            <!-- Тёмный градиент для чёткой читаемости текста и логотипа -->
+            <Border>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#E80C1116" Offset="0"/>
+                        <GradientStop Color="#B00F1419" Offset="0.5"/>
+                        <GradientStop Color="#400F1419" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+
+            <!-- Контент поверх -->
+            <Grid RowDefinitions="*, Auto" Margin="34,30">
+                <StackPanel Grid.Row="0" Spacing="10" VerticalAlignment="Center" MaxWidth="390" HorizontalAlignment="Left">
+                    <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                        <Image Source="/Assets/app-logo-256.png" Width="56" Height="56"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="CutFlow MES" FontSize="32" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock Text="Система планирования и контроля плазменной резки"
+                                       FontSize="12.5" Foreground="#80DEEA"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock x:Name="UserGreetingText" Margin="0,12,0,0"
+                               FontSize="14" Foreground="#DCE7EE" FontWeight="SemiBold"
+                               Text="Добро пожаловать!"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Spacing="8">
+                    <TextBlock x:Name="StatusText" Text="Подготовка рабочей области..."
+                               FontSize="12" Foreground="#B0BEC5"/>
+                    <ProgressBar x:Name="LoadProgress" Minimum="0" Maximum="100" Value="10"
+                                 Height="5" CornerRadius="3"
+                                 Background="#263238" Foreground="#00E5FF"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

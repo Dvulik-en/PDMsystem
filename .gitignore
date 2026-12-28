@@ -1,0 +1,26 @@
+## .NET / Build artifacts
+bin/
+obj/
+publish/
+Output/
+*.user
+*.suo
+*.cache
+*.log
+*.pdb
+
+## IDE / Editors
+.vs/
+.vscode/
+.idea/
+
+## OS generated
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+## Temporary / Generated archives & dumps
+*.zip
+*.dump
+repomix-output.xml
+test/

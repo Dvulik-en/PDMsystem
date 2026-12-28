@@ -1,0 +1,96 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BKMsystem.ViewModels"
+             x:Class="BKMsystem.Views.UsersView"
+             x:DataType="vm:UsersViewModel">
+
+    <Grid RowDefinitions="Auto, *" Margin="10">
+
+        <!-- Панель поиска и обновления списка пользователей -->
+        <Border Grid.Row="0" Background="#1E1E1E" BorderBrush="#2D323A" BorderThickness="1"
+                CornerRadius="10" Padding="12" Margin="0,0,0,10">
+            <Grid ColumnDefinitions="*, Auto, Auto">
+                <TextBox Grid.Column="0" Text="{Binding SearchText}"
+                         Watermark="Поиск по имени, логину или роли..."
+                         MaxWidth="360" HorizontalAlignment="Left"/>
+                <TextBlock Grid.Column="1" Text="{Binding StatusText}"
+                           Foreground="#98A2B3" FontSize="12" VerticalAlignment="Center" Margin="14,0"/>
+                <Button Grid.Column="2" Content="Обновить список" Command="{Binding LoadUsersCommand}"
+                        Background="#2A2F37" Foreground="White" Padding="12,6" CornerRadius="6"/>
+            </Grid>
+        </Border>
+
+        <!-- Список всех пользователей с индивидуальной настройкой вкладок -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding FilteredUsers}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:UserPermissionRowViewModel">
+                        <Border Background="#1B1D22" BorderBrush="#2C313A" BorderThickness="1"
+                                CornerRadius="10" Padding="14,12" Margin="0,0,0,8">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnDefinitions="*, Auto, Auto, Auto">
+                                    <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Text="{Binding FullName}" FontSize="14" FontWeight="SemiBold" Foreground="White"/>
+                                            <TextBlock Text="{Binding Login, StringFormat='({0})'}" FontSize="12.5" Foreground="#8B949E" VerticalAlignment="Center"/>
+                                            <Border Background="#3A2A1A" BorderBrush="#7A5630" BorderThickness="1"
+                                                    CornerRadius="6" Padding="6,1" IsVisible="{Binding IsPending}">
+                                                <TextBlock Text="Ожидает подтверждения" FontSize="10.5" Foreground="#E2B981"/>
+                                            </Border>
+                                            <Border Background="#242932" BorderBrush="#39404B" BorderThickness="1"
+                                                    CornerRadius="6" Padding="6,1" IsVisible="{Binding HasCustomOverride}">
+                                                <TextBlock Text="{Binding PermissionsBadgeText}" FontSize="10.5" Foreground="#CFD6DF"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding CreatedAt, StringFormat='Зарегистрирован: {0}'}" FontSize="11" Foreground="#7D8590"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="10,0">
+                                        <TextBlock Text="Роль:" Foreground="#98A2B3" FontSize="12" VerticalAlignment="Center"/>
+                                        <ComboBox ItemsSource="{Binding Roles}"
+                                                  SelectedItem="{Binding SelectedRole}"
+                                                  MinWidth="155"/>
+                                    </StackPanel>
+
+                                    <Button Grid.Column="2" Content="По роли"
+                                            Command="{Binding ResetToRoleCommand}"
+                                            Background="#252930" BorderBrush="#39404B" BorderThickness="1"
+                                            Foreground="#CFD6DF" FontSize="11.5" Padding="10,5" CornerRadius="6"
+                                            Margin="0,0,6,0"
+                                            ToolTip.Tip="Сбросить доступные вкладки к стандартным правам выбранной роли"/>
+
+                                    <Button Grid.Column="3" Content="Сохранить"
+                                            Command="{Binding SaveCommand}"
+                                            Background="#2D4A6B" BorderBrush="#3F6794" BorderThickness="1"
+                                            Foreground="White" FontWeight="SemiBold" FontSize="11.5"
+                                            Padding="12,5" CornerRadius="6"/>
+                                </Grid>
+
+                                <!-- Индивидуальные переключатели вкладок -->
+                                <Border Background="#15171B" BorderBrush="#242830" BorderThickness="1"
+                                        CornerRadius="8" Padding="10,8">
+                                    <ItemsControl ItemsSource="{Binding Tabs}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:UserTabPermissionItem">
+                                                <CheckBox Content="{Binding Title}"
+                                                          IsChecked="{Binding IsAllowed}"
+                                                          FontSize="12"
+                                                          Foreground="#D0D5DD"
+                                                          Margin="0,2,14,2"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
