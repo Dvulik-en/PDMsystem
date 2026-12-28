@@ -18,6 +18,29 @@
 
 ---
 
+## Скриншоты интерфейса
+
+| Вход в систему | Панель (Dashboard) |
+| :---: | :---: |
+| ![Вход](docs/login_window.png) | ![Панель](docs/dashboard_window.png) |
+
+| План резки | Учёт УП (ЧПУ) |
+| :---: | :---: |
+| ![План](docs/plan_window.png) | ![Учёт УП](docs/CNC_Programm_window.png) |
+
+| Рабочее место оператора | Метрики директора |
+| :---: | :---: |
+| ![Оператор](docs/operator_window.png) | ![Метрики](docs/metric_window.png) |
+
+<details>
+<summary><b>Настройки</b></summary>
+
+![Настройки](docs/settings_window.png)
+
+</details>
+
+---
+
 ## Скачивание и установка
 
 Готовые сборки публикуются в разделе **[Releases](https://github.com/Dvulik-en/PDMsystem/releases)**:
