@@ -13,12 +13,12 @@ namespace BKMsystem.Services;
 
 public class DatabaseService
 {
-    private static readonly string _connectionString = "Host=BKM-01559;Port=5432;Database=postgres;Username=postgres;Password=5718;Timeout=5;";
+    private static readonly string _connectionString = "Host=HOST;Port=PORT;Database=postgres;Username=postgres;Password=PASSWORD;Timeout=5;";
     internal static string ConnectionString => _connectionString;
 
-    public const string ServerHostName = "BKM-01559";
-    public const string AdminContactInfo = "Погорельскому В. А.";
-    public const string ServerUnavailableMessage = "Сервер в данное время недоступен. За поддержкой обратитесь к Погорельскому В. А.";
+    public const string ServerHostName = "HostName";
+    public const string AdminContactInfo = "admin";
+    public const string ServerUnavailableMessage = "Сервер в данное время недоступен. За поддержкой обратитесь к admin";
 
     public static event Action<string>? OnDatabaseUpdated;
     private static bool _isListeningStarted = false;
